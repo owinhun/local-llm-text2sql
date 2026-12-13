@@ -1,0 +1,11 @@
+# 선택. 최종 설정 + 후보 8개를 샘플링해서 실행 결과가 가장 많이 일치하는 것을 고른다. 토큰을 몇 배 더 쓴다.
+pipeline:
+  schema_style: ddl
+  with_desc: true
+  with_samples: true
+  value_retrieval: true
+  repair_rounds: 2
+  n_candidates: 8
+  temperature: 0.8
+  top_p: 0.9          # 샘플링 값도 명시한다 (서버가 모델 기본값으로 채우지 않도록)
+  use_evidence: true

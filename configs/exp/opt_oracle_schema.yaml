@@ -1,0 +1,7 @@
+# 선택(분석용 상한선). 정답 SQL이 쓰는 테이블과 컬럼만 준다. 실제 성능으로 보고하지 않는다.
+pipeline:
+  schema_style: ddl
+  schema_linking: oracle
+  with_desc: true
+  with_samples: true
+  use_evidence: true

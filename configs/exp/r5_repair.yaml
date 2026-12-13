@@ -1,0 +1,8 @@
+# 5번 줄 (최종 설정). 실행해서 오류가 나거나 결과가 비면 오류 내용을 주고 최대 2번 고치게 한다.
+pipeline:
+  schema_style: ddl
+  with_desc: true
+  with_samples: true
+  value_retrieval: true
+  repair_rounds: 2
+  use_evidence: true

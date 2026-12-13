@@ -1,0 +1,1602 @@
+[
+ {
+  "question_id": 312,
+  "db_id": "retail_complains",
+  "question": "How many complaints from customers with a gmail.com email were received by the company in February 2017?",
+  "evidence": "gmail.com email refers to email like '%gmail.com'; in February 2017 refers to \"Date received\" BETWEEN '2017-01-02' AND '2017-02-28';",
+  "SQL": "SELECT COUNT(T1.email) FROM client AS T1 INNER JOIN callcenterlogs AS T2 ON T1.client_id = T2.`rand client` WHERE (T2.`Date received` LIKE '2017-02%' OR T2.`Date received` LIKE '2017-01%') AND T1.email LIKE '%@gmail.com'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8502,
+  "db_id": "mondial_geo",
+  "question": "What year saw the greatest number of organizations created on the European continent?",
+  "evidence": "",
+  "SQL": "SELECT STRFTIME('%Y', T4.Established) FROM continent AS T1 INNER JOIN encompasses AS T2 ON T1.Name = T2.Continent INNER JOIN country AS T3 ON T2.Country = T3.Code INNER JOIN organization AS T4 ON T4.Country = T3.Code WHERE T1.Name = 'Europe' GROUP BY STRFTIME('%Y', T4.Established) ORDER BY COUNT(T4.Name) DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8247,
+  "db_id": "mondial_geo",
+  "question": "Please list the capital cities of the countries with an inflation rate under 2.",
+  "evidence": "",
+  "SQL": "SELECT T1.Capital FROM country AS T1 INNER JOIN economy AS T2 ON T1.Code = T2.Country WHERE T2.Inflation < 2",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2584,
+  "db_id": "regional_sales",
+  "question": "Provide all the orders from WARE-NMK1003. Name the product and sales team for each of these order.",
+  "evidence": "all the orders from WARE-NMK1003 refer to OrderNumber where WarehouseCode = 'WARE-NMK1003'; product refers to Product Name;",
+  "SQL": "SELECT DISTINCT T1.`Product Name`, T3.`Sales Team` FROM Products AS T1 INNER JOIN `Sales Orders` AS T2 ON T2._ProductID = T1.ProductID INNER JOIN `Sales Team` AS T3 ON T3.SalesTeamID = T2._SalesTeamID WHERE T2.WarehouseCode = 'WARE-NMK1003'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3309,
+  "db_id": "video_games",
+  "question": "How many action games are there in total?",
+  "evidence": "action game refers to genre_name = 'Action'",
+  "SQL": "SELECT COUNT(T1.id) FROM game AS T1 INNER JOIN genre AS T2 ON T1.genre_id = T2.id WHERE T2.genre_name = 'Action'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7198,
+  "db_id": "works_cycles",
+  "question": "Among the sales people who achieved projected sales quota 2013, is there any person from territory ID 1? If yes, state the business entity ID.",
+  "evidence": "projected sales quota refers to SalesQuota; projected sales quota in 2013 refers to year(QuotaDate) = 2013;",
+  "SQL": "SELECT DISTINCT T1.BusinessEntityID FROM SalesPerson AS T1 INNER JOIN SalesPersonQuotaHistory AS T2 ON T1.BusinessEntityID = T2.BusinessEntityID WHERE T1.TerritoryID = 1 AND STRFTIME('%Y', QuotaDate) = '2013'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2711,
+  "db_id": "regional_sales",
+  "question": "Please indicate store id in the state of California that have been applied 20% discount in store.",
+  "evidence": "\"California\" is the name of State; in store refers to Sales Channel = 'In-Store'; 20% discount refers to Discount Applied = '0.2'",
+  "SQL": "SELECT T FROM ( SELECT DISTINCT CASE  WHEN T2.State = 'California' AND T1.`Sales Channel` = 'In-Store' AND T1.`Discount Applied` = 0.2 THEN T2.StoreID END AS T FROM `Sales Orders` T1 INNER JOIN `Store Locations` T2 ON T2.StoreID = T1._StoreID ) WHERE T IS NOT NULL",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4874,
+  "db_id": "legislator",
+  "question": "Which party has the highest number of legislators who are Baptist?",
+  "evidence": "party that has the highest number of legislators refers to MAX(COUNT(party)); Baptist refers to religion_bio = 'Baptist';",
+  "SQL": "SELECT T2.party FROM current AS T1 INNER JOIN `current-terms` AS T2 ON T1.bioguide_id = T2.bioguide WHERE T1.religion_bio = 'Baptist' GROUP BY T2.party ORDER BY COUNT(T2.party) DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7356,
+  "db_id": "works_cycles",
+  "question": "What goods were sold to customers in accordance with sales order number 43660?",
+  "evidence": "goods refers to products",
+  "SQL": "SELECT T1.Name FROM Product AS T1 INNER JOIN SalesOrderDetail AS T2 ON T1.ProductID = T2.ProductID WHERE T2.SalesOrderID = 43660",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7774,
+  "db_id": "hockey",
+  "question": "In the year 2000, which team has played the most games against the Buffalo Sabres?",
+  "evidence": "which team played the most games against refers to oppID where MAX(SUM(G); Buffalo Sabres is the name of team;",
+  "SQL": "SELECT T3.name FROM TeamVsTeam AS T1 INNER JOIN Teams AS T2 ON T1.year = T2.year AND T1.oppID = T2.tmID INNER JOIN Teams AS T3 ON T1.year = T3.year AND T1.tmID = T3.tmID WHERE T1.year = 2000 AND T2.name = 'Buffalo Sabres' GROUP BY T3.name ORDER BY SUM(T2.G) DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7295,
+  "db_id": "works_cycles",
+  "question": "Please list the website purchasing links of the vendors from whom the product Hex Nut 5 can be purchased.",
+  "evidence": "website purchasing link refers to PurchasingWebServiceURL",
+  "SQL": "SELECT T3.PurchasingWebServiceURL FROM ProductVendor AS T1 INNER JOIN Product AS T2 ON T1.ProductID = T2.ProductID INNER JOIN Vendor AS T3 ON T1.BusinessEntityID = T3.BusinessEntityID WHERE T2.Name = 'Hex Nut 5'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2933,
+  "db_id": "professional_basketball",
+  "question": "Give the player id of the man who had the most turnovers whose team missed the playoffs in year 1988.",
+  "evidence": "the most turnovers refers to max(turnovers); missed the playoffs refers to PostGP = 0; in year 1988 refers to year = 1988",
+  "SQL": "SELECT T2.playerID FROM players_teams AS T1 INNER JOIN players AS T2 ON T1.playerID = T2.playerID WHERE T1.PostGP = 0 AND T1.year = 1988 ORDER BY T1.turnovers DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2278,
+  "db_id": "movielens",
+  "question": "For the male users no older than 18, how many times have they given the highest rating?",
+  "evidence": "Male users refers to u_gender = 'M'",
+  "SQL": "SELECT COUNT(T1.movieid) FROM u2base AS T1 INNER JOIN users AS T2 ON T1.userid = T2.userid WHERE T1.rating = 5 AND T2.age < 18 AND T2.u_gender = 'M'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4065,
+  "db_id": "public_review_platform",
+  "question": "How many category id have low review count and rating more than 2?",
+  "evidence": "rating more than 2 refers to stars > 2;",
+  "SQL": "SELECT COUNT(DISTINCT T1.category_id) FROM Categories AS T1 INNER JOIN Business_Categories AS T2 ON T1.category_id = T2.category_id INNER JOIN Business AS T3 ON T2.business_id = T3.business_id WHERE T3.review_count = 'Low' AND T3.stars > 2",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7812,
+  "db_id": "hockey",
+  "question": "Calculate the total points scored by team ID ANA and list down the coashes of the team.",
+  "evidence": "points scored refers to Pts; team ID refers to tmID;",
+  "SQL": "SELECT SUM(T2.Pts), T1.coachID FROM Coaches AS T1 INNER JOIN Teams AS T2 ON T2.tmID = T1.tmID WHERE T2.tmID = 'ANA' GROUP BY T1.coachID",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3341,
+  "db_id": "video_games",
+  "question": "For all the games which were published by Namco Bandai Games, what percentage of them were adventure games?",
+  "evidence": "published by Namco Bandai Games refers to publisher_name = 'Namco Bandai Games'; adventure game refers to genre_name = 'Adventure'; percentage = divide(sum(game_id where genre_name = 'Adventure'), count(game_id)) * 100% where publisher_name = 'Namco Bandai Games'",
+  "SQL": "SELECT CAST(COUNT(CASE WHEN T4.genre_name = 'Adventure' THEN T1.id ELSE NULL END) AS REAL) * 100 / COUNT(T1.id) FROM game AS T1 INNER JOIN game_publisher AS T2 ON T1.id = T2.game_id INNER JOIN publisher AS T3 ON T2.publisher_id = T3.id INNER JOIN genre AS T4 ON T1.genre_id = T4.id WHERE T3.publisher_name = 'Namco Bandai Games'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7880,
+  "db_id": "world",
+  "question": "Which country has the most crowded city in the world?",
+  "evidence": "most crowded city refers to MAX(Population);",
+  "SQL": "SELECT T1.Name FROM Country AS T1 INNER JOIN City AS T2 ON T1.Code = T2.CountryCode ORDER BY T2.Population DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8819,
+  "db_id": "food_inspection",
+  "question": "What is the name of the establishment with the highest number of low risk violations in 2014?",
+  "evidence": "establishment with the highest number of low risk violations refers to business_id where MAX(COUNT(risk_category = 'Low Risk')); year(date) = 2014;",
+  "SQL": "SELECT T2.name FROM violations AS T1 INNER JOIN businesses AS T2 ON T1.business_id = T2.business_id WHERE STRFTIME('%Y', T1.`date`) = '2014' AND T1.risk_category = 'Low Risk' GROUP BY T2.name ORDER BY COUNT(T2.business_id) DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5243,
+  "db_id": "beer_factory",
+  "question": "Of the 4 root beers that Frank-Paul Santangelo purchased on 2014/7/7, how many of them were in cans?",
+  "evidence": "on 2014/7/7 refers to transactiondate = '2014-07-07'; in cans refers to containertype = 'Can';",
+  "SQL": "SELECT COUNT(T1.CustomerID) FROM customers AS T1 INNER JOIN `transaction` AS T2 ON T1.CustomerID = T2.CustomerID INNER JOIN rootbeer AS T3 ON T2.RootBeerID = T3.RootBeerID WHERE T1.First = 'Frank-Paul' AND T1.Last = 'Santangelo' AND T2.TransactionDate = '2014-07-07' AND T3.ContainerType = 'Can'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3128,
+  "db_id": "cars",
+  "question": "Which car is the cheapest? Provide its acceleration, number of cylinders, and producing year.",
+  "evidence": "the cheapest refers to min(price); number of cylinders refers to cylinders; producing year refers to model_year",
+  "SQL": "SELECT T1.acceleration, T1.cylinders, T2.model_year FROM data AS T1 INNER JOIN production AS T2 ON T1.ID = T2.ID INNER JOIN price AS T3 ON T3.ID = T2.ID ORDER BY T3.price ASC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4768,
+  "db_id": "legislator",
+  "question": "What is the current official Twitter handle of Roger F. Wicker?",
+  "evidence": "Twitter handle refers to twitter; Roger F. Wicker is an official_full_name",
+  "SQL": "SELECT T2.twitter FROM current AS T1 INNER JOIN `social-media` AS T2 ON T2.bioguide = T1.bioguide_id WHERE T1.official_full_name = 'Roger F. Wicker'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2807,
+  "db_id": "professional_basketball",
+  "question": "What is the percentage of player who won \"All-Defensive First Team\" from 1980 - 2000 is from 'NY'.",
+  "evidence": "\"All-Defensive First Team\" is the award; ' NY' is the birthState; 1980 to 2000 refers to year between 1980 and 2000; percentage = Divide (Count(playerID where birthState = 'NY'), Count(playerID)) * 100",
+  "SQL": "SELECT COUNT(DISTINCT T1.playerID) FROM players AS T1 INNER JOIN awards_players AS T2 ON T1.playerID = T2.playerID WHERE T1.birthState = 'NY' AND T2.award = 'All-Defensive First Team' AND T2.year BETWEEN 1980 AND 2000",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1384,
+  "db_id": "synthea",
+  "question": "When did Mrs. Ira Deckow have the standard pregnancy test?",
+  "evidence": "standard pregnancy test refers to DESCRIPTION = 'Standard pregnancy test' from procedures;",
+  "SQL": "SELECT T2.date FROM patients AS T1 INNER JOIN procedures AS T2 ON T1.patient = T2.PATIENT WHERE T1.prefix = 'Mrs.' AND T1.first = 'Ira' AND T1.last = 'Deckow' AND T2.description = 'Standard pregnancy test'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 6158,
+  "db_id": "food_inspection_2",
+  "question": "Which business had the highest number of inspections done? Calculate the percentage of passed and failed inspections of the said business.",
+  "evidence": "business name refers to dba_name; the highest number of inspections done max(count(inspection_id)); percentage of passed inspections = divide(sum(inspection_id where results = 'Pass'), total(inspection_id)) * 100%; percentage of failed inspections = divide(sum(inspection_id where results = 'Fail'), total(inspection_id)) * 100%",
+  "SQL": "SELECT T2.dba_name , CAST(SUM(CASE WHEN T1.results = 'Pass' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.inspection_id) AS percentagePassed , CAST(SUM(CASE WHEN T1.results = 'Fail' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T1.inspection_id) FROM inspection AS T1 INNER JOIN establishment AS T2 ON T1.license_no = T2.license_no GROUP BY T2.dba_name ORDER BY COUNT(T1.license_no) DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 501,
+  "db_id": "movies_4",
+  "question": "Find out the popularity of the movies with the highest vote count.",
+  "evidence": "highest vote count refers to max(vote_count)",
+  "SQL": "SELECT popularity FROM movie ORDER BY vote_COUNT DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1498,
+  "db_id": "synthea",
+  "question": "How long did Elly Koss have to take Acetaminophen 160 MG?",
+  "evidence": "how long = SUBTRACT(julianday(medications.stop), julianday(medications.START)); Acetaminophen 160 MG refers to medications.DESCRIPTION = 'Acetaminophen 160 MG';",
+  "SQL": "SELECT strftime('%J', T2.STOP) - strftime('%J', T2.START) AS days FROM patients AS T1 INNER JOIN medications AS T2 ON T1.patient = T2.PATIENT WHERE T1.first = 'Elly' AND last = 'Koss' AND T2.DESCRIPTION = 'Acetaminophen 160 MG'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1685,
+  "db_id": "restaurant",
+  "question": "List all counties where there is no Bakers Square Restaurant & Pie Shop.",
+  "evidence": "no Bakers Square Restaurant & Pie Shop refers to label <> 'bakers square restaurant & pie shop'",
+  "SQL": "SELECT DISTINCT T2.county FROM generalinfo AS T1 INNER JOIN geographic AS T2 ON T1.city = T2.city WHERE T1.label != 'bakers square restaurant & pie shop'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7607,
+  "db_id": "image_and_language",
+  "question": "Name the most common predicate class of image ID 4434.",
+  "evidence": "the most common predicate class of image ID 4434 MAX(PRED_CLASS) where IMG_ID = 4434;",
+  "SQL": "SELECT T2.PRED_CLASS FROM IMG_REL AS T1 INNER JOIN PRED_CLASSES AS T2 ON T1.PRED_CLASS_ID = T2.PRED_CLASS_ID WHERE T1.IMG_ID = 4434 ORDER BY T2.PRED_CLASS DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5172,
+  "db_id": "address",
+  "question": "Compare the numbers of postal points under Smith Adrian and Heck Joe.",
+  "evidence": "COUNT(zip_code where first_name = 'Smith' and last_name = 'Adrian') > COUNT(zip_code where first_name = 'Heck' and last_name = 'Joe');",
+  "SQL": "SELECT CASE WHEN COUNT(CASE WHEN T1.first_name = 'Smith' AND T1.last_name = 'Adrian' THEN T2.zip_code ELSE NULL END) > COUNT(CASE WHEN T1.first_name = 'Heck' AND T1.last_name = 'Joe' THEN T2.zip_code ELSE NULL END) THEN 'Smith Adrian>Heck Joe' ELSE 'Smith Adrian<=Heck Joe' END AS COMPARE FROM congress AS T1 INNER JOIN zip_congress AS T2 ON T1.cognress_rep_id = T2.district",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7012,
+  "db_id": "works_cycles",
+  "question": "State the product name, product line, rating and the selling price of product with the lowest rating.",
+  "evidence": "Product with the lowest rating refers to the rating\ngiven by the\nreviewer where Rating = 1",
+  "SQL": "SELECT T1.Name, T1.ProductLine, T2.Rating, T1.ListPrice FROM Product AS T1 INNER JOIN ProductReview AS T2 ON T1.ProductID = T2.ProductID ORDER BY T2.Rating ASC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3914,
+  "db_id": "public_review_platform",
+  "question": "What is the correlation between the review starts and business stars?",
+  "evidence": "highest review count refers to review_count = 'Uber'; average business review stars = Divide (Sum(review_stars), Count(user_id))",
+  "SQL": "SELECT CAST(SUM(T2.review_stars) AS REAL) / COUNT(T1.business_id) FROM Business AS T1 INNER JOIN Reviews AS T2 ON T1.business_id = T2.business_id",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2490,
+  "db_id": "genes",
+  "question": "How many non-essential genes are located in the nucleus?",
+  "evidence": "",
+  "SQL": "SELECT COUNT(T1.GeneID) FROM Genes AS T1 INNER JOIN Classification AS T2 ON T1.GeneID = T2.GeneID WHERE T2.Localization = 'nucleus' AND T1.Essential = 'Non-Essential'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5137,
+  "db_id": "address",
+  "question": "Calculate the average of 2020's population in each zip code.",
+  "evidence": "average of 2020 population in each zip code refers to Divide (Sum(population_2020), Count(zip_code))",
+  "SQL": "SELECT CAST(SUM(population_2020) AS REAL) / COUNT(zip_code) FROM zip_data",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4076,
+  "db_id": "public_review_platform",
+  "question": "Provide the list of user ID along with review star of which has the review length of medium with business ID of 35.",
+  "evidence": ";",
+  "SQL": "SELECT user_id, review_stars FROM Reviews WHERE business_id = 15 AND review_length = 'Medium'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 505,
+  "db_id": "movies_4",
+  "question": "List down the movies produced by Lucasfilm.",
+  "evidence": "movies refers to title; produced by Lucasfil refers to company_name = 'Lucasfilm'",
+  "SQL": "SELECT T3.title FROM production_company AS T1 INNER JOIN movie_company AS T2 ON T1.company_id = T2.company_id INNER JOIN movie AS T3 ON T2.movie_id = T3.movie_id WHERE T1.company_name = 'Lucasfilm'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8706,
+  "db_id": "chicago_crime",
+  "question": "In which ward of more than 55,000 inhabitants are there more crimes of intimidation with extortion?",
+  "evidence": "more than 55000 inhabitants refers to Population > 55000; 'INTIMIDATION' is the primary_description; 'EXTORTION' refers to secondary_description; more crime refers to Count(ward_no)",
+  "SQL": "SELECT T3.ward_no FROM IUCR AS T1 INNER JOIN Crime AS T2 ON T2.iucr_no = T1.iucr_no INNER JOIN Ward AS T3 ON T3.ward_no = T2.ward_no WHERE T1.primary_description = 'INTIMIDATION' AND T1.secondary_description = 'EXTORTION' AND T3.Population > 55000 GROUP BY T3.ward_no ORDER BY COUNT(T3.ward_no) DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4373,
+  "db_id": "student_loan",
+  "question": "Among the students that have filed for bankruptcy, how many of them have been absent from school for over 5 months?",
+  "evidence": "absent from school for over 5 months refers to `month` > 5;",
+  "SQL": "SELECT COUNT(T1.name) FROM filed_for_bankrupcy AS T1 INNER JOIN longest_absense_from_school AS T2 ON T1.`name` = T2.`name` WHERE T2.`month` > 5",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7216,
+  "db_id": "works_cycles",
+  "question": "How many employees in the Information Service department work the evening shift?",
+  "evidence": "Information Service is a name of department;",
+  "SQL": "SELECT COUNT(T2.BusinessEntityID) FROM Department AS T1 INNER JOIN EmployeeDepartmentHistory AS T2 ON T1.DepartmentID = T2.DepartmentID INNER JOIN Shift AS T3 ON T2.ShiftId = T3.ShiftId WHERE T1.Name = 'Information Services' AND T3.Name = 'Evening'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4403,
+  "db_id": "student_loan",
+  "question": "What is the percentage ratio of students who are enlisted in foreign legions that have a due payment?",
+  "evidence": "have a due payment refers to bool = 'pos'; in foreign legions refers to organ = 'foreign_legion'; ratio refers to DIVIDE(COUNT(bool = 'pos'), COUNT(bool = 'neg'))",
+  "SQL": "SELECT CAST(SUM(IIF(T1.bool = 'pos', 1, 0)) AS REAL) * 100 / SUM(IIF(T1.bool = 'neg', 1, 0)) FROM no_payment_due AS T1 INNER JOIN enlist AS T2 ON T1.`name` = T2.`name` WHERE T2.organ = 'foreign_legion'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5987,
+  "db_id": "books",
+  "question": "Provide the customers' names who ordered the Fantasmas.",
+  "evidence": "\"Fantasmas\" is the title of the book; customer names refers to first_name, last_name",
+  "SQL": "SELECT T4.first_name, T4.last_name FROM book AS T1 INNER JOIN order_line AS T2 ON T1.book_id = T2.book_id INNER JOIN cust_order AS T3 ON T3.order_id = T2.order_id INNER JOIN customer AS T4 ON T4.customer_id = T3.customer_id WHERE T1.title = 'Fantasmas'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1349,
+  "db_id": "law_episode",
+  "question": "What is the date of birth of the actor who played the role of a \"writer\"?",
+  "evidence": "date of birth refers to birthdate",
+  "SQL": "SELECT T2.birthdate FROM Award AS T1 INNER JOIN Person AS T2 ON T1.person_id = T2.person_id WHERE T1.role = 'writer'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5293,
+  "db_id": "beer_factory",
+  "question": "On average how many caffeinated root beers are sold a day?",
+  "evidence": "average = DIVIDE(COUNT(RootBeerID WHERE Caffeinated = 'TRUE'), COUNT(PurchaseDate)); caffeinated refers to Caffeinated = 'TRUE';",
+  "SQL": "SELECT CAST(COUNT(T2.RootBeerID) AS REAL) / COUNT(DISTINCT T2.PurchaseDate) FROM rootbeerbrand AS T1 INNER JOIN rootbeer AS T2 ON T1.BrandID = T2.BrandID INNER JOIN `transaction` AS T3 ON T2.RootBeerID = T3.RootBeerID WHERE T1.Caffeinated = 'TRUE'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3760,
+  "db_id": "public_review_platform",
+  "question": "How many long reviews does user No. 36139 give for the Yelp businesses?",
+  "evidence": "long reviews refers to review_length = 'long'; user No. refers to user_id;",
+  "SQL": "SELECT COUNT(review_length) FROM Reviews WHERE user_id = 36139 AND review_length LIKE 'long'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1820,
+  "db_id": "soccer_2016",
+  "question": "Who is the oldest player?",
+  "evidence": "name of the player refers to Player_Name; the oldest refers to min(DOB)",
+  "SQL": "SELECT Player_Name FROM Player ORDER BY DOB ASC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 980,
+  "db_id": "computer_student",
+  "question": "Provide the ID of professors who teach in both harder undergraduate course and master/graduate courses.",
+  "evidence": "harder undergraduate course refers to courseLevel = 'Level_400'; master/graduate courses refers to courseLevel = 'Level_500'; ID of professors refers to taughtBy.p_id",
+  "SQL": "SELECT DISTINCT T2.p_id FROM course AS T1 INNER JOIN taughtBy AS T2 ON T1.course_id = T2.course_id WHERE T1.courseLevel = 'Level_400' OR T1.courseLevel = 'Level_500'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2083,
+  "db_id": "music_tracker",
+  "question": "How many christmas albums were released in 2004?",
+  "evidence": "album refers to releaseType; groupYear = 2004; tag = 'christmas';",
+  "SQL": "SELECT COUNT(T1.id) FROM torrents AS T1 INNER JOIN tags AS T2 ON T1.id = T2.id WHERE T2.tag = 'christmas' AND T1.groupYear = 2004 AND T1.releaseType LIKE 'album'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2501,
+  "db_id": "genes",
+  "question": "For the pairs of genes both from the class ATPases, what is the average expression correlation score?",
+  "evidence": "",
+  "SQL": "SELECT AVG(T2.Expression_Corr) FROM Genes AS T1 INNER JOIN Interactions AS T2 ON T1.GeneID = T2.GeneID1 WHERE T1.Class = 'ATPases'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2449,
+  "db_id": "superstore",
+  "question": "What is the order ID of the security-Tint Envelopes product ordered on June 3, 2013, in the Central region?",
+  "evidence": "Security-Tint Envelopes' refers to \"Product Name\"; ordered on June 3, 2013 refers to \"Order Date\" = '2013-06-03'",
+  "SQL": "SELECT DISTINCT T1.`Order ID` FROM central_superstore AS T1 INNER JOIN product AS T2 ON T1.`Product ID` = T2.`Product ID` WHERE T2.`Product Name` = 'Security-Tint Envelopes' AND T1.`Order Date` = '2013-06-03'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 9393,
+  "db_id": "movie_3",
+  "question": "Provide the full name of all the actors of the film \"Ending Crowds\".",
+  "evidence": "full name refers to first_name, last_name; film \"Ending Crowds\" refers to title = 'ENDING CROWDS'",
+  "SQL": "SELECT T2.first_name, T2.last_name FROM film_actor AS T1 INNER JOIN actor AS T2 ON T1.actor_id = T2.actor_id INNER JOIN film AS T3 ON T1.film_id = T3.film_id WHERE T3.title = 'ENDING CROWDS'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7561,
+  "db_id": "image_and_language",
+  "question": "Which images have more than 20 object samples?",
+  "evidence": "images have more than 20 object samples refer to IMG_ID where COUNT(OBJ_SAMPLE_ID) > 20;",
+  "SQL": "SELECT IMG_ID FROM IMG_OBJ GROUP BY IMG_ID HAVING COUNT(IMG_ID) > 20",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 9159,
+  "db_id": "movie_3",
+  "question": "Where does the staff Jon Stephens live?",
+  "evidence": "location refers to address, address2, district",
+  "SQL": "SELECT T1.address, T1.address2 FROM address AS T1 INNER JOIN staff AS T2 ON T1.address_id = T2.address_id WHERE T2.first_name = 'Jon' AND T2.last_name = 'Stephens'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2732,
+  "db_id": "regional_sales",
+  "question": "Which sales channel was most preferred in commercializing products in January 2020 based on the number of orders placed?",
+  "evidence": "order refers to OrderDate; in 2020 refers to Substr(OrderDate, -2) = '20'; January refers to Substr(OrderDate, 1, 1) = '1';  most preferred sales channel refers to Sales Channel where Max(Count(OrderNumber))",
+  "SQL": "SELECT `Sales Channel` FROM `Sales Orders` WHERE OrderDate LIKE '1/%/20' GROUP BY `Sales Channel` ORDER BY COUNT(`Sales Channel`) DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1271,
+  "db_id": "law_episode",
+  "question": "What are the names of the person that were not credited at the end of episode tt0629391?",
+  "evidence": "not credited refers to credited = ''; episode tt0629391 refers to episode_id = 'tt0629391'",
+  "SQL": "SELECT T2.name FROM Credit AS T1 INNER JOIN Person AS T2 ON T2.person_id = T1.person_id WHERE T1.credited = 'false' AND T1.episode_id = 'tt0629391'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1433,
+  "db_id": "synthea",
+  "question": "What are the birth date of patients who took outpatient encounter care plan?",
+  "evidence": "outpatient encounter care plan refers to careplans where DESCRIPTION = 'Outpatient Encounter';",
+  "SQL": "SELECT DISTINCT T1.birthdate FROM patients AS T1 INNER JOIN encounters AS T2 ON T1.patient = T2.PATIENT WHERE T2.DESCRIPTION = 'Outpatient Encounter'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5225,
+  "db_id": "address",
+  "question": "Provide the zip codes and area codes of the postal points with the community post office type at the elevation above 6000.",
+  "evidence": "community post office type refers to type = 'Community Post Office'; elevation above 6000 refers to elevation > 6000;",
+  "SQL": "SELECT T1.zip_code, T1.area_code FROM area_code AS T1 INNER JOIN zip_data AS T2 ON T1.zip_code = T2.zip_code WHERE T2.type = 'Community Post Office ' AND T2.elevation > 6000",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2928,
+  "db_id": "professional_basketball",
+  "question": "What is the number of NBA titles that Ray Allen has won throughout his NBA career?",
+  "evidence": "NBA refers to lgID = 'NBA'",
+  "SQL": "SELECT COUNT(T1.playerID) FROM player_allstar AS T1 INNER JOIN awards_players AS T2 ON T1.playerID = T2.playerID WHERE first_name = 'Ray' AND last_name = 'Allen'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4370,
+  "db_id": "student_loan",
+  "question": "How many students belong to the navy department?",
+  "evidence": "belong to the navy department refers to organ = 'navy';",
+  "SQL": "SELECT COUNT(name) FROM enlist WHERE organ = 'navy'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7593,
+  "db_id": "image_and_language",
+  "question": "List all the attribute classes of the images that have a (5,5) coordinate.",
+  "evidence": "attribute classes refer to ATT_CLASS; (5,5) coordinate refers to X and Y coordinates of the bounding box where X = 5 and Y = 5;",
+  "SQL": "SELECT T1.ATT_CLASS FROM ATT_CLASSES AS T1 INNER JOIN IMG_OBJ_ATT AS T2 ON T1.ATT_CLASS_ID = T2.ATT_CLASS_ID INNER JOIN IMG_OBJ AS T3 ON T2.IMG_ID = T3.IMG_ID WHERE T3.X = 5 AND T3.Y = 5",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 9379,
+  "db_id": "movie_3",
+  "question": "What is the average replacement cost for the movies with a rental rate of 4.99?",
+  "evidence": "a rental rate of 4.99 refers to rental_rate = 4.99; average replacement cost = avg(replacement_cost)",
+  "SQL": "SELECT AVG(replacement_cost) FROM film WHERE rental_rate = 4.99",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1478,
+  "db_id": "synthea",
+  "question": "List out 5 most common conditions for underweight patient.",
+  "evidence": "most common condition refers to MAX(COUNT(conditions.DESCRIPTION)); underweight patient refers to MIN(observations.VALUE WHERE observations.DESCRIPTION = 'Body Mass Index');",
+  "SQL": "SELECT DISTINCT T2.DESCRIPTION, T2.VALUE, T2.UNITS FROM patients AS T1 INNER JOIN observations AS T2 ON T1.patient = T2.PATIENT WHERE T2.DESCRIPTION = 'Body Mass Index' GROUP BY T2.VALUE ORDER BY COUNT(T2.VALUE) LIMIT 5",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5274,
+  "db_id": "beer_factory",
+  "question": "Which brewery does the most purchased root beer in 2016 belong to?",
+  "evidence": "most purchased root beer refers to MAX(COUNT(BrandID)); in 2016 refers to PurchaseDate > = '2016-01-01' AND PurchaseDate < = '2016-12-31';",
+  "SQL": "SELECT T2.BreweryName FROM rootbeer AS T1 INNER JOIN rootbeerbrand AS T2 ON T1.BrandID = T2.BrandID WHERE T1.PurchaseDate BETWEEN '2016-01-01' AND '2016-12-31' GROUP BY T2.BrandID ORDER BY COUNT(T1.BrandID) DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4162,
+  "db_id": "simpson_episodes",
+  "question": "Please list the names of all the awards won by the crew member whose nickname is Doofus.",
+  "evidence": "award won refers to result = 'Winner'",
+  "SQL": "SELECT T2.award FROM Person AS T1 INNER JOIN Award AS T2 ON T1.name = T2.person WHERE T1.nickname = 'Doofus' AND T2.result = 'Winner';",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4027,
+  "db_id": "public_review_platform",
+  "question": "List out the category name of business id 5.",
+  "evidence": "",
+  "SQL": "SELECT T1.category_name FROM Categories AS T1 INNER JOIN Business_Categories AS T2 ON T1.category_id = T2.category_id WHERE T2.business_id = 5",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2990,
+  "db_id": "shakespeare",
+  "question": "Who is the daughter of Capulet?",
+  "evidence": "daughter of Capulet refers to characters.Description = 'Daughter to Capulet'",
+  "SQL": "SELECT CharName FROM characters WHERE Description = 'Daughter to Capulet'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5638,
+  "db_id": "shipping",
+  "question": "Give the full name of driver who transported the items on 3/2/2016.",
+  "evidence": "on 3/2/2016 refers to ship_date = '2016-02-03'; full name refers to first_name, last_name",
+  "SQL": "SELECT T2.first_name, T2.last_name FROM shipment AS T1 INNER JOIN driver AS T2 ON T1.driver_id = T2.driver_id WHERE T1.ship_date = '2016-03-02'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8026,
+  "db_id": "university",
+  "question": "Among universities that score below 80 in 2015, what is the percentage of international students?",
+  "evidence": "score below 80 refers to score < 80; in 2015 refers to year 2015; percentage of international students refers to DIVIDE(SUM(DIVIDE(MULTIPLY(num_students, pct_international_students), 100)), SUM(num_students))",
+  "SQL": "SELECT SUM(CAST(T1.num_students * T1.pct_international_students AS REAL) / 100) / COUNT(*) * 100 FROM university_year AS T1 INNER JOIN university_ranking_year AS T2 ON T1.university_id = T2.university_id WHERE T2.score < 80 AND T1.year = 2015",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2531,
+  "db_id": "app_store",
+  "question": "What is the rating for \"Draw A Stickman\"?",
+  "evidence": "Draw A Stickman refers to App = 'Draw A Stickman';",
+  "SQL": "SELECT Rating FROM playstore WHERE APP = 'Draw A Stickman'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8954,
+  "db_id": "human_resources",
+  "question": "How many employees are there in the \"Miami\" office?",
+  "evidence": "Miami office refers to locationcity = 'Miami'",
+  "SQL": "SELECT COUNT(*) FROM employee AS T1  INNER JOIN location AS T2  ON T1.locationID = T2.locationID WHERE T2.locationcity = 'Miami'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 202,
+  "db_id": "book_publishing_company",
+  "question": "In which city is the store with the highest total sales quantity located?",
+  "evidence": "qty is abbreviation for quantity; highest sales quantity refers to MAX(qty)",
+  "SQL": "SELECT T2.city FROM sales AS T1 INNER JOIN stores AS T2 ON T1.stor_id = T2.stor_id GROUP BY T2.city ORDER BY SUM(T1.qty) DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7658,
+  "db_id": "hockey",
+  "question": "Please list the awards the coaches who are born in Canada have won.",
+  "evidence": "born in Canada refers to birthCountry = 'Canada'",
+  "SQL": "SELECT DISTINCT T2.award FROM Master AS T1 INNER JOIN AwardsCoaches AS T2 ON T1.coachID = T2.coachID WHERE T1.birthCountry = 'Canada'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 414,
+  "db_id": "movies_4",
+  "question": "Please list the names of all the crew members of the movie \"Pirates of the Caribbean: At World's End\".",
+  "evidence": "names refers to person_name; \"Pirates of the Caribbean: At World's End\" refers to title = 'Pirates of the Caribbean: At World''s End'",
+  "SQL": "SELECT T3.person_name FROM movie AS T1 INNER JOIN movie_crew AS T2 ON T1.movie_id = T2.movie_id INNER JOIN person AS T3 ON T2.person_id = T3.person_id WHERE T1.title LIKE 'Pirates of the Caribbean: At World%s End'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 6469,
+  "db_id": "retail_world",
+  "question": "Calculate the total products that are supplied by Japan suppliers.",
+  "evidence": "Japan Supplier refers to Country = 'Japan'; total product refers to Count (ProductName)",
+  "SQL": "SELECT COUNT(T1.SupplierID) FROM Products AS T1 INNER JOIN Suppliers AS T2 ON T1.SupplierID = T2.SupplierID WHERE T2.Country = 'Japan'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5402,
+  "db_id": "sales",
+  "question": "Name the sales person who helped Elizabeth A. White to purchase Road-250 Black, 48.",
+  "evidence": "name of the sales person = FirstName, MiddleInitial, LastName; 'Road-250 Black, 48' is name of product;",
+  "SQL": "SELECT DISTINCT T3.FirstName, T3.MiddleInitial, T3.LastName FROM Products AS T1 INNER JOIN Sales AS T2 ON T1.ProductID = T2.ProductID INNER JOIN Employees AS T3 ON T2.SalesPersonID = T3.EmployeeID INNER JOIN Customers AS T4 ON T2.CustomerID = T4.CustomerID WHERE T4.MiddleInitial = 'A' AND T4.LastName = 'White' AND T1.Name = 'Road-250 Black, 48' AND T4.FirstName = 'Elizabeth'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4565,
+  "db_id": "student_loan",
+  "question": "How many bankrupt students are there in the Marines?",
+  "evidence": "Marines refers to organ = 'marines';",
+  "SQL": "SELECT COUNT(T1.name) FROM filed_for_bankrupcy AS T1 INNER JOIN enlist AS T2 ON T1.name = T2.name WHERE T2.organ = 'marines'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4989,
+  "db_id": "olympics",
+  "question": "How many athletes are there in the region where Clara Hughes is from?",
+  "evidence": "",
+  "SQL": "SELECT COUNT(person_id) FROM person_region WHERE region_id = ( SELECT T1.region_id FROM person_region AS T1 INNER JOIN person AS T2 ON T1.person_id = T2.id WHERE T2.full_name = 'Clara Hughes' )",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5151,
+  "db_id": "address",
+  "question": "Give the name of the country and state of the city with elevation of 1039.",
+  "evidence": "elevation of 1039 refers to elevation = 1039",
+  "SQL": "SELECT DISTINCT T1.name, T2.state FROM state AS T1 INNER JOIN country AS T2 ON T1.abbreviation = T2.state INNER JOIN zip_data AS T3 ON T2.zip_code = T3.zip_code WHERE T3.elevation = 1039",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2658,
+  "db_id": "regional_sales",
+  "question": "Find the number of baseball ordered in December 2017.",
+  "evidence": "Product Name = 'Baseball'; December 2017 refers to OrderDate LIKE '12/%/17';",
+  "SQL": "SELECT COUNT(T2.OrderNumber) FROM Products AS T1 INNER JOIN `Sales Orders` AS T2 ON T2._ProductID = T1.ProductID WHERE T1.`Product Name` = 'Baseball' AND T2.OrderDate LIKE '12/%/18'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3743,
+  "db_id": "college_completion",
+  "question": "In year 2010 at schools located in Hawaii, what is the percentage of schools offers an associate's degree?",
+  "evidence": "Hawaii refers to state = 'Hawaii'; associate's degree refers to level = '2-year'; percentage = MULTIPLY(DIVIDE(SUM(level = '2-year' ), count(level)), 1.0);",
+  "SQL": "SELECT CAST(SUM(CASE WHEN T2.level = '2-year' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T2.level) FROM state_sector_details AS T1 INNER JOIN state_sector_grads AS T2 ON T2.stateid = T1.stateid WHERE T2.state = 'Hawaii' AND T2.year = 2010",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1343,
+  "db_id": "law_episode",
+  "question": "What is the average star with highest percentage for episodes that have received award?",
+  "evidence": "received award refers to result = 'Winner'; the highest percentage refers to max(percent); average star = divide(sum(stars), count(episode_id))",
+  "SQL": "SELECT T2.person_id FROM Vote AS T1 INNER JOIN Award AS T2 ON T1.episode_id = T2.episode_id ORDER BY T1.percent DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1701,
+  "db_id": "restaurant",
+  "question": "What cities are located in Northern California?",
+  "evidence": "Northern California refers to region = 'northern california'",
+  "SQL": "SELECT city FROM geographic WHERE region = 'northern california'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 6171,
+  "db_id": "food_inspection_2",
+  "question": "What are the inspector's comments and clean operating requirement code for inspection ID 54216 and point ID 34?",
+  "evidence": "inspector's comment refers to inspector_comment; clean operating requirement code refers to code",
+  "SQL": "SELECT T2.inspector_comment, T1.code FROM inspection_point AS T1 INNER JOIN violation AS T2 ON T1.point_id = T2.point_id WHERE T2.inspection_id = 54216 AND T2.point_id = 34",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4425,
+  "db_id": "student_loan",
+  "question": "How many students have been absent above 2 months?",
+  "evidence": "absent above 2 months refers to month > 2;",
+  "SQL": "SELECT COUNT(name) FROM longest_absense_from_school WHERE month > 2",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1698,
+  "db_id": "restaurant",
+  "question": "What percentage of restaurants in Monterey County have Mexican food?",
+  "evidence": "Mexican food refers to food_type = 'mexican'; percentage = divide(count(id_restaurant where food_type = 'mexican'), count(id_restaurant)) where county = 'monterey county' * 100%",
+  "SQL": "SELECT CAST(SUM(IIF(T2.food_type = 'mexican', 1, 0)) AS REAL) * 100 / COUNT(T2.id_restaurant) FROM geographic AS T1 INNER JOIN generalinfo AS T2 ON T1.city = T2.city WHERE T1.county = 'monterey county'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4048,
+  "db_id": "public_review_platform",
+  "question": "What is the average year for a user to be upgraded to elite user?",
+  "evidence": "AVG(user_yelping_since_year) where user_id from Elite;",
+  "SQL": "SELECT CAST(SUM(T2.year_id - T1.user_yelping_since_year) AS REAL) / COUNT(T1.user_id) FROM Users AS T1 INNER JOIN Elite AS T2 ON T1.user_id = T2.user_id",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4941,
+  "db_id": "olympics",
+  "question": "Who is the youngest person who participated in the Olympics?",
+  "evidence": "Who is the youngest person refers to full_name where MIN(age);",
+  "SQL": "SELECT T1.full_name FROM person AS T1 INNER JOIN games_competitor AS T2 ON T1.id = T2.person_id ORDER BY T2.age LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 300,
+  "db_id": "retail_complains",
+  "question": "Lists the last name of all clients who made a PS-type complaint and were served by TOVA.",
+  "evidence": "PS-type complaint refers to type = 'PS'; served by refers to server;\n\n",
+  "SQL": "SELECT t1.last FROM client AS T1 INNER JOIN callcenterlogs AS T2 ON T1.client_id = T2.`rand client` WHERE T2.type = 'PS' AND T2.server = 'TOVA'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5025,
+  "db_id": "olympics",
+  "question": "What is the percentage of champions at the age of over 30?",
+  "evidence": "DIVIDE(COUNT(competitor_id where age > 30), COUNT(competitor_id))as percentage where medal_id = 1;",
+  "SQL": "SELECT CAST(COUNT(CASE WHEN T2.age > 30 THEN 1 END) AS REAL) * 100 / COUNT(T2.person_id) FROM competitor_event AS T1 INNER JOIN games_competitor AS T2 ON T1.competitor_id = T2.id WHERE T1.medal_id = 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4375,
+  "db_id": "student_loan",
+  "question": "Please list the male students that are disabled and have filed for bankruptcy.",
+  "evidence": "male students that are disabled and have filed for bankruptcy refers to name that appeared in all three male, disabled and filed_for_bankrupcy tables.",
+  "SQL": "SELECT T1.name, T2.name, T3.name FROM disabled AS T1 INNER JOIN male AS T2 ON T1.`name` = T2.`name` INNER JOIN filed_for_bankrupcy AS T3 ON T1.`name` = T3.`name`",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7147,
+  "db_id": "works_cycles",
+  "question": "What is contact Type ID No.16 represent for?",
+  "evidence": "",
+  "SQL": "SELECT Name FROM ContactType WHERE ContactTypeID = '16'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2660,
+  "db_id": "regional_sales",
+  "question": "Find the percentage of products that were shipped from Burbank in 2018?",
+  "evidence": "DIVIDE(SUM(Order Quantity where City Name = 'Burbank' and SUBSTR(OrderDate, -2) = '18')), (SUM(Order Quantity where SUBSTR(OrderDate, -2) = '18')) as percentage;",
+  "SQL": "SELECT CAST(SUM(CASE WHEN T3.`City Name` = 'Burbank' THEN T2.`Order Quantity` ELSE 0 END) AS REAL) * 100 / SUM(T2.`Order Quantity`) FROM Products AS T1 INNER JOIN `Sales Orders` AS T2 ON T2._ProductID = T1.ProductID INNER JOIN `Store Locations` AS T3 ON T3.StoreID = T2._StoreID WHERE T2.OrderDate LIKE '%/%/18'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2869,
+  "db_id": "professional_basketball",
+  "question": "What is the average height of an East conference All-star player?",
+  "evidence": "average height refers to avg(height)",
+  "SQL": "SELECT AVG(DISTINCT height) FROM players AS T1 INNER JOIN player_allstar AS T2 ON T1.playerID = T2.playerID WHERE conference = 'East'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3092,
+  "db_id": "cars",
+  "question": "How many cars were released in the USA in 1981?",
+  "evidence": "in the USA refers to country = 'USA'; in 1981 refers to model_year = 1981",
+  "SQL": "SELECT COUNT(*) FROM production AS T1 INNER JOIN country AS T2 ON T1.country = T2.origin WHERE T2.country = 'USA' AND T1.model_year = 1981",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7507,
+  "db_id": "image_and_language",
+  "question": "How many images have at least 25 attributes?",
+  "evidence": "images refers to IMG_ID; have at least 25 attributes refers to count(ATT_CLASS_ID) > = 25",
+  "SQL": "SELECT COUNT(*) FROM ( SELECT IMG_ID FROM IMG_OBJ_att GROUP BY IMG_ID HAVING COUNT(ATT_CLASS_ID) > 25 ) T1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7871,
+  "db_id": "world",
+  "question": "Calculate the average GNP of all countries that use Arabic language.",
+  "evidence": "average GNP = AVG(GNP); use Arabic language refers to Language = 'Arabic';",
+  "SQL": "SELECT AVG(T1.GNP) FROM Country AS T1 INNER JOIN CountryLanguage AS T2 ON T1.Code = T2.CountryCode WHERE T2.Language = 'Arabic'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 6046,
+  "db_id": "books",
+  "question": "List every book that Ursola Purdy has ordered.",
+  "evidence": "book refers to title",
+  "SQL": "SELECT T1.title FROM book AS T1 INNER JOIN order_line AS T2 ON T1.book_id = T2.book_id INNER JOIN cust_order AS T3 ON T3.order_id = T2.order_id INNER JOIN customer AS T4 ON T4.customer_id = T3.customer_id WHERE T4.first_name = 'Ursola' AND T4.last_name = 'Purdy'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1427,
+  "db_id": "synthea",
+  "question": "Provide medications received by patients with an allergy to mould on 6th June 2016.",
+  "evidence": "medications refers to DESCRIPTION from medications; allergy to mould refers to allergies where DESCRIPTION = 'Allergy to mould'; on 6th June 2016 refers to START = '6/6/16';",
+  "SQL": "SELECT T2.DESCRIPTION FROM allergies AS T1 INNER JOIN medications AS T2 ON T1.PATIENT = T2.PATIENT WHERE T1.START = '6/6/16' AND T1.DESCRIPTION = 'Allergy to mould'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 6017,
+  "db_id": "books",
+  "question": "What is the most expensive price paid by a customer for the book \"Bite Me If You Can (Argeneau #6)\"?",
+  "evidence": "\"Bite Me If You Can (Argeneau #6)\" is the title of the book; most expensive price refers to Max(price)",
+  "SQL": "SELECT MAX(T2.price) FROM book AS T1 INNER JOIN order_line AS T2 ON T1.book_id = T2.book_id WHERE T1.title = 'Bite Me If You Can (Argeneau #6)'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4098,
+  "db_id": "public_review_platform",
+  "question": "Sum up the number of business with \"ambience_romantic\" attribute.",
+  "evidence": "\"ambience_romantic\" attribute refers to attribute_name = 'ambience_romantic' AND attribute_value = 'true'",
+  "SQL": "SELECT COUNT(T2.business_id) FROM Attributes AS T1 INNER JOIN Business_Attributes AS T2 ON T1.attribute_id = T2.attribute_id WHERE T1.attribute_name = 'ambience_romantic' AND T2.attribute_value = 'true'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8021,
+  "db_id": "university",
+  "question": "In which country does the most populated university in 2014 located ?",
+  "evidence": "the most populated university refers to max(num_students); in 2014 refers to year = 2014",
+  "SQL": "SELECT T2.country_id FROM university_year AS T1 INNER JOIN university AS T2 ON T1.university_id = T2.id WHERE T1.year = 2014 ORDER BY T1.num_students DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2437,
+  "db_id": "superstore",
+  "question": "What is the name of the product that Aimee Bixby bought?",
+  "evidence": "name of the product refers to \"Product Name\"",
+  "SQL": "SELECT DISTINCT T3.`Product Name` FROM east_superstore AS T1 INNER JOIN people AS T2 ON T1.`Customer ID` = T2.`Customer ID` INNER JOIN product AS T3 ON T3.`Product ID` = T1.`Product ID` WHERE T2.`Customer Name` = 'Aimee Bixby'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2485,
+  "db_id": "shooting",
+  "question": "What percentage of deaths were caused by rifles?",
+  "evidence": "rifle refers to subject_weapon = 'rifles'; death refers to subject_statuses = 'Deceased'; percentage = divide(count(incidents where subject_weapon = 'rifles'), count(incidents)) where subject_statuses = 'Deceased' * 100%",
+  "SQL": "SELECT CAST(SUM(subject_statuses = 'Deceased') AS REAL) * 100 / COUNT(case_number) FROM incidents WHERE subject_weapon = 'Rifle'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4816,
+  "db_id": "legislator",
+  "question": "Calculate the percentage of legislators who are not Senator and were born before 1975.",
+  "evidence": "not Senator refers to class is NULL; born before 1975 refers to birthday_bio < = 1975; calculation = MULTIPLY(DIVIDE(COUNT(class IS NULL THEN bioguide_id), COUNT(bioguide_id)), 1.0)",
+  "SQL": "SELECT CAST(COUNT(CASE WHEN T2.class IS NULL THEN T1.bioguide_id ELSE NULL END) AS REAL) * 100 / COUNT(T1.bioguide_id) FROM current AS T1 INNER JOIN `current-terms` AS T2 ON T1.bioguide_id = T2.bioguide WHERE CAST(T1.birthday_bio AS DATE) <= 1975",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7534,
+  "db_id": "image_and_language",
+  "question": "What colour is the van that can be spotted in image no. 1?",
+  "evidence": "colour refers to ATT_CLASS; van refers to OBJ_CLASS = 'van'; image no. 1 refers to IMG_ID = 1",
+  "SQL": "SELECT T4.ATT_CLASS FROM IMG_OBJ AS T1 INNER JOIN OBJ_CLASSES AS T2 ON T1.OBJ_CLASS_ID = T2.OBJ_CLASS_ID INNER JOIN IMG_OBJ_ATT AS T3 ON T1.IMG_ID = T3.IMG_ID INNER JOIN ATT_CLASSES AS T4 ON T3.ATT_CLASS_ID = T4.ATT_CLASS_ID WHERE T2.OBJ_CLASS = 'van' AND T1.IMG_ID = 1 GROUP BY T4.ATT_CLASS",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5333,
+  "db_id": "beer_factory",
+  "question": "List down the brand names of root beer that gained a 5-star rating from a customer's review in 2013. Calculate the unit profit available to wholesalers for each brand.",
+  "evidence": "5-star rating refers to StarRating = 5; in 2013 refers to ReviewDate LIKE '2013%'; unit profit available to wholesalers = SUBTRACT(CurrentRetailPrice, WholesaleCost);",
+  "SQL": "SELECT T1.BrandName, T1.CurrentRetailPrice - T1.WholesaleCost AS result FROM rootbeerbrand AS T1 INNER JOIN rootbeerreview AS T2 ON T1.BrandID = T2.BrandID WHERE T2.StarRating = 5 AND T2.ReviewDate BETWEEN '2013-01-01' AND '2013-12-31'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 6039,
+  "db_id": "books",
+  "question": "On what dates were books ordered at a price of 16.54?",
+  "evidence": "price of 16.54 refers to price = 16.54; dates the book ordered refers to order_date",
+  "SQL": "SELECT T1.order_date FROM cust_order AS T1 INNER JOIN order_line AS T2 ON T1.order_id = T2.order_id WHERE T2.price = 16.54",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3375,
+  "db_id": "video_games",
+  "question": "How many games were released in 1981?",
+  "evidence": "released in 1981 refers to release_year = 1981",
+  "SQL": "SELECT COUNT(T.id) FROM game_platform AS T WHERE T.release_year = 1981",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3358,
+  "db_id": "video_games",
+  "question": "Give the game publisher ID of records with platform ID 15.",
+  "evidence": "platform ID 15 refers to platform_id = 15",
+  "SQL": "SELECT T.game_publisher_id FROM game_platform AS T WHERE T.platform_id = 15",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8283,
+  "db_id": "mondial_geo",
+  "question": "For the country in which Olsztyn is located, where is the capital?",
+  "evidence": "Olsztyn is one of country names",
+  "SQL": "SELECT T1.Capital FROM country AS T1 INNER JOIN city AS T2 ON T1.Code = T2.Country WHERE T2.Name = 'Olsztyn'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8437,
+  "db_id": "mondial_geo",
+  "question": "Which nation has the highest GDP? Please give the nation's full name.",
+  "evidence": "",
+  "SQL": "SELECT T1.Name FROM country AS T1 INNER JOIN economy AS T2 ON T1.Code = T2.Country ORDER BY T2.GDP DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8751,
+  "db_id": "chicago_crime",
+  "question": "Name the neighborhood of the community area in crime with report number 23843?",
+  "evidence": "neighborhood refers to neighborhood_name; '23778' is the report_no",
+  "SQL": "SELECT T3.neighborhood_name FROM Community_Area AS T1 INNER JOIN Crime AS T2 ON T1.community_area_no = T2.community_area_no INNER JOIN Neighborhood AS T3 ON T2.community_area_no = T3.community_area_no WHERE T2.report_no = 23778",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5010,
+  "db_id": "olympics",
+  "question": "How many games has Prithipal Singh participated in?",
+  "evidence": "games refer to games_id;",
+  "SQL": "SELECT COUNT(T2.games_id) FROM person AS T1 INNER JOIN games_competitor AS T2 ON T1.id = T2.person_id WHERE T1.full_name = 'Prithipal Singh'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 896,
+  "db_id": "cs_semester",
+  "question": "Among the easiest courses, what is the name of the course where most students got an A?",
+  "evidence": "diff refers to difficulty; the easiest courses refers to diff = 1; A refers to an excellent grade in which grade = 'A' for the course;",
+  "SQL": "SELECT T2.name FROM registration AS T1 INNER JOIN course AS T2 ON T1.course_id = T2.course_id WHERE T1.grade = 'A' AND T2.diff = 1 GROUP BY T2.name ORDER BY COUNT(T1.student_id) DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 9184,
+  "db_id": "movie_3",
+  "question": "How many films are categorized as horror?",
+  "evidence": "\"Horror\" is the name of category",
+  "SQL": "SELECT COUNT(T1.film_id) FROM film_category AS T1 INNER JOIN category AS T2 ON T1.category_id = T2.category_id WHERE T2.name = 'Horror'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8422,
+  "db_id": "mondial_geo",
+  "question": "In which lake flows the river that is, in turn, the mouth of the Manicouagan River?",
+  "evidence": "",
+  "SQL": "SELECT NAME FROM lake WHERE river = ( SELECT river FROM river WHERE NAME = 'Manicouagan' )",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 902,
+  "db_id": "cs_semester",
+  "question": "What is the popularity of the professor who advises the highest number of students with the highest research ability?",
+  "evidence": "professor with the highest research ability refers to prof_id where MAX(capability);",
+  "SQL": "SELECT T2.popularity FROM RA AS T1 INNER JOIN prof AS T2 ON T1.prof_id = T2.prof_id GROUP BY T1.prof_id, T1.capability ORDER BY COUNT(T1.student_id) DESC, T1.capability DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7769,
+  "db_id": "hockey",
+  "question": "Among the coaches who have taught the Philadelphia Flyers, how many of them are born in March?",
+  "evidence": "born in March refers to birthMon = 3; Philadelphia Flyers is the name of team;",
+  "SQL": "SELECT COUNT(DISTINCT T3.coachID) FROM Coaches AS T1 INNER JOIN Teams AS T2 ON T1.year = T2.year AND T1.tmID = T2.tmID INNER JOIN Master AS T3 ON T1.coachID = T3.coachID WHERE T2.name = 'Philadelphia Flyers' AND T3.birthMon = 3",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 9281,
+  "db_id": "movie_3",
+  "question": "In which country is the store where Hector Poinexter rents equipment located?",
+  "evidence": "'Hector Poinexter' is a full name of a customer; full name refers to first_name, last_name;",
+  "SQL": "SELECT T5.country FROM customer AS T1 INNER JOIN store AS T2 ON T1.store_id = T2.store_id INNER JOIN address AS T3 ON T2.address_id = T3.address_id INNER JOIN city AS T4 ON T3.city_id = T4.city_id INNER JOIN country AS T5 ON T4.country_id = T5.country_id WHERE T1.first_name = 'HECTOR' AND T1.last_name = 'POINDEXTER'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 706,
+  "db_id": "trains",
+  "question": "Trains that run in which direction have more rectangle-shaped cars in total?",
+  "evidence": "more rectangle-shaped cars refers to MAX(rectCarsNum)",
+  "SQL": "SELECT T1.direction FROM trains AS T1 INNER JOIN ( SELECT train_id, COUNT(id) AS rectCarsNum FROM cars WHERE shape = 'rectangle' GROUP BY train_id ) AS T2 ON T1.id = T2.train_id ORDER BY T2.rectCarsNum DESC",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2346,
+  "db_id": "superstore",
+  "question": "Among all the orders made by Aimee Bixby, what was the longest shipment time?",
+  "evidence": "made by Aimee Bixby refers to \"Customer Name\" = 'Aimee Bixby'; longest shipment time refers to MAX(SUM(SUTRACT(julianday(\"Ship Date\"), julianday(\"Order Date\")), 1))",
+  "SQL": "SELECT MAX(strftime('%J', `Ship Date`) - strftime('%J', `Order Date`)) AS longestTimeDays FROM people AS T1 INNER JOIN central_superstore AS T2 ON T1.`Customer ID` = T2.`Customer ID` WHERE T1.`Customer Name` = 'Aimee Bixby'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5829,
+  "db_id": "airline",
+  "question": "How many flights on 2018/8/1 were operated by American Airlines Inc.?",
+  "evidence": "on 2018/8/1 refers to FL_DATE = '2018/8/1'; American Airlines Inc. refers to Description = 'American Airlines Inc.: AA';",
+  "SQL": "SELECT COUNT(*) FROM Airports AS T1 INNER JOIN Airlines AS T2 ON T1.Code = T2.ORIGIN INNER JOIN `Air Carriers` AS T3 ON T2.OP_CARRIER_AIRLINE_ID = T3.Code WHERE T2.FL_DATE = '2018/8/1' AND T3.Description = 'American Airlines Inc.: AA'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4443,
+  "db_id": "student_loan",
+  "question": "How many students are disabled?",
+  "evidence": "",
+  "SQL": "SELECT COUNT(name) FROM disabled",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1906,
+  "db_id": "soccer_2016",
+  "question": "Write the name of the player who was the man of the series more than one time.",
+  "evidence": "name of the player refers to Player_Name; man of the series more than one time refers to count(Man_of_the_Series) > 1",
+  "SQL": "SELECT T2.Player_Name FROM Season AS T1 INNER JOIN Player AS T2 ON T1.Man_of_the_Series = T2.Player_Id WHERE T1.Man_of_the_Series > 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5972,
+  "db_id": "books",
+  "question": "In books authored by Abraham Lincoln, what is the percentage of the books published in 1992?",
+  "evidence": "\"Abraham Lincoln\" is the author_name; published in 1992 refers to publication_date LIKE '1992%'; percentage = Divide (Sum(publication_date LIKE '1992%'), Count(publication_date)) * 100",
+  "SQL": "SELECT CAST(SUM(CASE WHEN STRFTIME('%Y', T1.publication_date) = '1992' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(*) FROM book AS T1 INNER JOIN book_author AS T2 ON T1.book_id = T2.book_id INNER JOIN author AS T3 ON T3.author_id = T2.author_id WHERE T3.author_name = 'Abraham Lincoln'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2993,
+  "db_id": "shakespeare",
+  "question": "What is the description of the chapter with the longest number of paragraphs?",
+  "evidence": "chapter with the longest number of paragraphs refers to max(ParagraphNum)",
+  "SQL": "SELECT T2.Description FROM paragraphs AS T1 INNER JOIN chapters AS T2 ON T1.chapter_id = T2.id ORDER BY T1.ParagraphNum DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 6236,
+  "db_id": "food_inspection_2",
+  "question": "Provide the inspection ID of the inspection with the comment \"MUST CLEAN AND BETTER ORGANIZE HALLWAY AREA\" and sanitary operating requirement code of 7-38-030, 015, 010 (A), 005 (A).",
+  "evidence": "comment \"MUST CLEAN AND BETTER ORGANIZE HALLWAY AREA\" refers to inspector_comment = 'MUST CLEAN AND BETTER ORGANIZE HALLWAY AREA'; sanitary operating requirement code of 7-38-030, 015, 010 (A), 005 (A) refers to code = '7-38-030, 015, 010 (A), 005 (A)'",
+  "SQL": "SELECT T2.inspection_id FROM inspection_point AS T1 INNER JOIN violation AS T2 ON T1.point_id = T2.point_id WHERE T2.inspector_comment = 'MUST CLEAN AND BETTER ORGANIZE HALLWAY AREA' AND T1.code = '7-38-030, 015, 010 (A), 005 (A)'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5568,
+  "db_id": "menu",
+  "question": "Among the menu pages of \"Ritz Carlton\", how many of them have a width of over 1000?",
+  "evidence": "Ritz Carlton is a name of menu; width of over 2490 refers to full_width > 1000;",
+  "SQL": "SELECT SUM(CASE WHEN T1.name = 'Ritz Carlton' THEN 1 ELSE 0 END) FROM Menu AS T1 INNER JOIN MenuPage AS T2 ON T1.id = T2.menu_id WHERE T2.full_width > 1000",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1292,
+  "db_id": "law_episode",
+  "question": "What are the titles of the top 3 episodes that received no less than 30 votes in its 10-star rating?",
+  "evidence": "no less than 30 votes refers to votes > = 30; 10-star rating refers to stars = 10",
+  "SQL": "SELECT T2.title FROM Vote AS T1 INNER JOIN Episode AS T2 ON T2.episode_id = T1.episode_id WHERE T1.votes >= 30 AND T1.stars = 10 ORDER BY T1.votes DESC LIMIT 3",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3332,
+  "db_id": "video_games",
+  "question": "How many platforms are available for the game Pro Evolution Soccer 2016?",
+  "evidence": "game Pro Evolution Soccer 2016 refers to game_name = 'Pro Evolution Soccer 2016'",
+  "SQL": "SELECT COUNT(T2.id) FROM game_platform AS T1 INNER JOIN platform AS T2 ON T1.platform_id = T2.id INNER JOIN game_publisher AS T3 ON T1.game_publisher_id = T3.id INNER JOIN game AS T4 ON T3.game_id = T4.id WHERE T4.game_name = 'Pro Evolution Soccer 2016'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5821,
+  "db_id": "airline",
+  "question": "Among the flights on 2018/8/1, how many of them departed from an airport in New York?",
+  "evidence": "on 2018/8/1 refers to FL_DATE = '2018/8/1'; departed from an airport in New York refers to ORIGIN = 'JFK';",
+  "SQL": "SELECT COUNT(*) FROM Airlines WHERE FL_DATE = '2018/8/1' AND ORIGIN = 'JFK'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5956,
+  "db_id": "books",
+  "question": "How many books by William Shakespeare were published by Penguin Classics?",
+  "evidence": "\"William Shakespeare\" is the author_name; \"Penguin Classics\" is the publisher_name",
+  "SQL": "SELECT COUNT(*) FROM book AS T1 INNER JOIN book_author AS T2 ON T1.book_id = T2.book_id INNER JOIN author AS T3 ON T3.author_id = T2.author_id INNER JOIN publisher AS T4 ON T4.publisher_id = T1.publisher_id WHERE T3.author_name = 'William Shakespeare' AND T4.publisher_name = 'Penguin Classics'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8674,
+  "db_id": "chicago_crime",
+  "question": "List the case number of the crimes in wards with population below 52000 that have beat greater than the 90% of the average beat of all crimes.",
+  "evidence": "population below 52000 refers to population < 52000; beat greater than the 90% of the average beat refers to beat > multiply(avg(beat), 0.9) where population < 52000",
+  "SQL": "SELECT COUNT(T1.report_no) FROM Crime AS T1 INNER JOIN Ward AS T2 ON T1.ward_no = T2.ward_no WHERE T2.Population < 52000 AND T1.beat > ( SELECT AVG(T1.beat) * 0.9 FROM Crime AS T1 INNER JOIN Ward AS T2 ON T1.ward_no = T2.ward_no WHERE T2.Population < 52000 )",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2661,
+  "db_id": "regional_sales",
+  "question": "What is the difference in order number from \"WARE-MKL1006\" and \"WARE-NBV1002\"?",
+  "evidence": "\"WARE-NBV1002\" and \"WARE-MKL1006\" are both WarehouseCode; difference in order number = Subtract(Count(OrderNumber where WarehouseCode = 'WARE-MKL1006'), Count(OrderNumber where WarehouseCode = 'WARE-NBV1002'))",
+  "SQL": "SELECT SUM(IIF(WarehouseCode = 'WARE-MKL1006', 1, 0)) - SUM(IIF(WarehouseCode = 'WARE-NBV1002', 1, 0)) AS difference FROM `Sales Orders`",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7910,
+  "db_id": "world",
+  "question": "What is the life expectancy of the countries that uses Japanese as their language?",
+  "evidence": "uses Japanese as their language refers to `Language` = 'Japanese';",
+  "SQL": "SELECT AVG(T2.LifeExpectancy) FROM CountryLanguage AS T1 INNER JOIN Country AS T2 ON T1.CountryCode = T2.Code WHERE T1.Language = 'Japanese'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3889,
+  "db_id": "public_review_platform",
+  "question": "Count the active businesses that has an attribute of caters with low review count.",
+  "evidence": "active businesses refers to active = 'true'; attribute of caters refers to attribute_name = 'Caters'",
+  "SQL": "SELECT COUNT(T1.business_id) FROM Business AS T1 INNER JOIN Business_Attributes AS T2 ON T1.business_id = T2.business_id INNER JOIN Attributes AS T3 ON T2.attribute_id = T3.attribute_id WHERE T3.attribute_name LIKE 'Caters' AND T1.review_count LIKE 'Low' AND T1.active LIKE 'TRUE'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7190,
+  "db_id": "works_cycles",
+  "question": "Among the Production Technicians who are single, how many of them are vendor contact?",
+  "evidence": "Production Technicians refer to the  JobTitle = 'Production Technician%'; single refers to MaritalStatus = 'S'; Vendor contact refers to PersonType = 'VC'",
+  "SQL": "SELECT COUNT(T1.BusinessEntityID) FROM Employee AS T1 INNER JOIN Person AS T2 ON T1.BusinessEntityID = T2.BusinessEntityID WHERE T1.JobTitle LIKE 'Production Technician%' AND T1.MaritalStatus = 'S' AND T2.PersonType = 'VC'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2835,
+  "db_id": "professional_basketball",
+  "question": "Which teams have winning rate less than 50%?",
+  "evidence": "team with winning rate less than 50% refers to Divide (won, Sum(won, lost)) < 0.5",
+  "SQL": "SELECT name FROM teams WHERE CAST(won AS REAL) * 100 / (won + lost) < 50",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1461,
+  "db_id": "synthea",
+  "question": "How long did Isadora Moen's allergy last? Tell me what kind of allergy she has.",
+  "evidence": "how long the allergies last = SUBTRACT(allergies.STOP, allergies.START); kind of allergy refers to allergies.DESCRIPTION;",
+  "SQL": "SELECT CASE WHEN SUBSTR(T1.STOP, -2, 1) != '9' THEN SUBSTR(T1.STOP, LENGTH(T1.STOP) - 1) + 2000 END - CASE WHEN SUBSTR(T1.START, -2, 1) = '9' THEN SUBSTR(T1.START, LENGTH(T1.START) - 1) + 1900 ELSE SUBSTR(T1.START, LENGTH(T1.START) - 1) + 2000 END AS years , T1.DESCRIPTION FROM allergies AS T1 INNER JOIN patients AS T2 ON T2.patient = T1.PATIENT WHERE T1.STOP IS NOT NULL AND T1.START IS NOT NULL AND T2.first = 'Isadora' AND T2.last = 'Moen'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7693,
+  "db_id": "hockey",
+  "question": "Among the players who had 10 empty net goals in their career, who is the tallest? Show his full name.",
+  "evidence": "10 empty net goals refers to ENG = 10; the tallest refers to max(height)",
+  "SQL": "SELECT T1.firstName, T1.lastName FROM Master AS T1 INNER JOIN Goalies AS T2 ON T1.playerID = T2.playerID GROUP BY T2.playerID, T1.height HAVING SUM(T2.ENG) > 10 ORDER BY T1.height DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 905,
+  "db_id": "cs_semester",
+  "question": "How many students taking a bachelor's degree received an A in all of the courses that they took?",
+  "evidence": "bachelor's degree is an undergraduate degree in which type = 'UG'; A refers to an excellent grade in which grade = 'A';",
+  "SQL": "SELECT COUNT(T2.student_id) FROM student AS T1 INNER JOIN registration AS T2 ON T1.student_id = T2.student_id WHERE T2.grade = 'A' AND T1.type = 'UG'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2820,
+  "db_id": "professional_basketball",
+  "question": "In which league did the player who weighs 40% less than the heaviest player and whose height is 80 inches play?",
+  "evidence": "weigh 40% less than the heaviest player refers to weight = Multiply(Max (weight), 0.6); league refers to lgID",
+  "SQL": "SELECT T2.lgID FROM players AS T1 INNER JOIN players_teams AS T2 ON T1.playerID = T2.playerID GROUP BY T2.lgID, T1.weight HAVING T1.weight = MAX(T1.weight) - MAX(T1.weight) * 0.4",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2806,
+  "db_id": "professional_basketball",
+  "question": "Which team(s) had 90% games won. List the coach ID for the team and year played.",
+  "evidence": "team with 90% games won refers to Divide (won, games) > 0.9",
+  "SQL": "SELECT DISTINCT T2.name, T1.year, T1.coachID FROM coaches AS T1 INNER JOIN teams AS T2 ON T1.tmID = T2.tmID WHERE CAST(T2.won AS REAL) * 100 / T2.games > 90",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8592,
+  "db_id": "chicago_crime",
+  "question": "How many neighborhoods are there in the community area of Lincoln Square?",
+  "evidence": "the community area of Lincoln Square refers to community_area_name = 'Lincoln Square'",
+  "SQL": "SELECT COUNT(T3.community_area_no) FROM ( SELECT T1.community_area_no FROM Community_Area AS T1 INNER JOIN Neighborhood AS T2 ON T1.community_area_no = T2.community_area_no WHERE community_area_name = 'Lincoln Square' GROUP BY T1.community_area_no ) T3",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1550,
+  "db_id": "car_retails",
+  "question": "What is the average, highest and lowest annual payments collected between 1/1/2003 to 12/31/2005?",
+  "evidence": "paymentDate BETWEEN '2003-01-01' AND '2005-12-31'; average annual payments = DIVIDE(SUM(amount), 3);",
+  "SQL": "SELECT CAST(SUM(T1.amount) AS REAL) / 3, MAX(T1.amount) , MIN(T1.amount) FROM payments AS T1 INNER JOIN customers AS T2 ON T1.customerNumber = T2.customerNumber WHERE T1.paymentDate BETWEEN '2003-01-01' AND '2005-12-31'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2388,
+  "db_id": "superstore",
+  "question": "List down the customers that purchased the product named Xerox 23 in the South region.",
+  "evidence": "product named Xerox 23 refers to \"Product Name\" = 'Xerox 23'; customers refers to \"Customer Name\"",
+  "SQL": "SELECT DISTINCT T2.`Customer Name` FROM south_superstore AS T1 INNER JOIN people AS T2 ON T1.`Customer ID` = T2.`Customer ID` INNER JOIN product AS T3 ON T3.`Product ID` = T1.`Product ID` WHERE T1.Region = 'South' AND T3.`Product Name` = 'Xerox 23'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8716,
+  "db_id": "chicago_crime",
+  "question": "Who is the commanding officer in the district with the highest number of reported crimes where no arrest has been made?",
+  "evidence": "where no arrest refers to arrest = 'FALSE'; highest number of crime refers to Max(Count(report_no)); commanding officer refers to commander",
+  "SQL": "SELECT T2.commander FROM Crime AS T1 INNER JOIN District AS T2 ON T1.district_no = T2.district_no WHERE T1.arrest = 'FALSE' GROUP BY T2.commander ORDER BY COUNT(T1.report_no) DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7180,
+  "db_id": "works_cycles",
+  "question": "How many location IDs have actual resource hours of 2?",
+  "evidence": "actual resource hours of 2 refers to ActualResourceHrs = 2",
+  "SQL": "SELECT COUNT(LocationID) FROM WorkOrderRouting WHERE ActualResourceHrs = 2",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7612,
+  "db_id": "hockey",
+  "question": "List the first Name and last name of all players not from USA and who are born in 1990 .",
+  "evidence": "Not from USA refers to birthCountry! = 'USA'; born in 1990 refers to birthYear = 1990\n",
+  "SQL": "SELECT firstName, lastName FROM Master WHERE birthYear = 1990 AND birthCountry != 'USA'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8742,
+  "db_id": "chicago_crime",
+  "question": "What was the major type of crime that happened in the Rogers Park community area?",
+  "evidence": "\"Rogers Park\" is the community_area_name; major type of crime refers to title",
+  "SQL": "SELECT T1.fbi_code_no, T1.title FROM FBI_Code AS T1 INNER JOIN Crime AS T2 ON T1.fbi_code_no = T2.fbi_code_no INNER JOIN Community_Area AS T3 ON T2.community_area_no = T3.community_area_no WHERE T3.community_area_name = 'Rogers Park' GROUP BY T1.fbi_code_no, T1.title",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3337,
+  "db_id": "video_games",
+  "question": "Tell the genre of the game \"Resident Evil: Revelations\".",
+  "evidence": "genre refers to genre_name; game \"Resident Evil: Revelations\" refers to game_name = 'Resident Evil: Revelations'",
+  "SQL": "SELECT T2.genre_name FROM game AS T1 INNER JOIN genre AS T2 ON T1.genre_id = T2.id WHERE T1.game_name = 'Resident Evil: Revelations'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4484,
+  "db_id": "student_loan",
+  "question": "Calculate the average enlisted students per organization.",
+  "evidence": "average = DIVIDE(FLOOR(COUNT(NAME), COUNT(DISTINCT organ)));",
+  "SQL": "SELECT CAST(COUNT(NAME) AS REAL) * 100 / COUNT(DISTINCT organ) FROM enlist",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5649,
+  "db_id": "shipping",
+  "question": "What is the annual revenue of Klett & Sons Repair?",
+  "evidence": "\"Klett & Sons Repair\" is the cust_name",
+  "SQL": "SELECT annual_revenue FROM customer WHERE cust_name = 'Klett & Sons Repair'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2987,
+  "db_id": "shakespeare",
+  "question": "How many poems did Shakespeare write?",
+  "evidence": "poems refers to GenreType = 'Poem'",
+  "SQL": "SELECT COUNT(id) FROM works WHERE GenreType = 'Poem'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 717,
+  "db_id": "trains",
+  "question": "Which direction do most of the trains with rectangle-shaped second cars run?",
+  "evidence": "most of the trains refers to MAX(count(id)); second cars refers to position = 2",
+  "SQL": "SELECT T2.direction FROM cars AS T1 INNER JOIN trains AS T2 ON T1.train_id = T2.id WHERE T1.position = 2 AND T1.shape = 'rectangle' GROUP BY T2.direction ORDER BY COUNT(T2.id) DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1918,
+  "db_id": "soccer_2016",
+  "question": "Which teams have had a player awarded the Purple Cap and another with the Orange Cap in the same season?",
+  "evidence": "",
+  "SQL": "SELECT T5.Team_Name, T1.Orange_Cap, T1.Purple_Cap FROM Season AS T1 INNER JOIN Match AS T2 ON T1.Season_Id = T2.Season_Id INNER JOIN Player_Match AS T3 ON T2.Match_Id = T3.Match_Id INNER JOIN Player AS T4 ON T3.Player_Id = T4.Player_Id INNER JOIN Team AS T5 ON T3.Team_Id = T5.Team_Id GROUP BY T5.Team_Name, T1.Orange_Cap, T1.Purple_Cap",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8613,
+  "db_id": "chicago_crime",
+  "question": "Give the name of the community area which had the most pocket-picking thefts.",
+  "evidence": "name of the community area refers to community_area_name; the most refers to max(case_number); pocket-picking theft refers to primary_description = 'THEFT' AND secondary_description = 'POCKET-PICKING'",
+  "SQL": "SELECT T3.community_area_name FROM IUCR AS T1 INNER JOIN Crime AS T2 ON T1.iucr_no = T2.iucr_no INNER JOIN Community_Area AS T3 ON T2.community_area_no = T3.community_area_no WHERE T1.primary_description = 'THEFT' AND T1.secondary_description = 'POCKET-PICKING' GROUP BY T2.community_area_no ORDER BY T2.case_number DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7816,
+  "db_id": "hockey",
+  "question": "Who is the shortest player and state the team ID of that player from 1925 to 1936.",
+  "evidence": "Shortest refers to MIN(height); from 1925 to 1936 refers to year between 1925 and 1936;",
+  "SQL": "SELECT T2.playerID, T2.tmID FROM ( SELECT playerID FROM Master WHERE height IS NOT NULL ORDER BY height ASC LIMIT 1 ) AS T1 INNER JOIN ( SELECT DISTINCT playerID, tmID FROM Scoring WHERE year BETWEEN 1925 AND 1936 ) AS T2 ON T1.playerID = T2.playerID",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2038,
+  "db_id": "soccer_2016",
+  "question": "Who is the winning team in a match held on April 26, 2009 with a winning margin of 6 points?",
+  "evidence": "winning margin of 6 points refers to Win_Margin = 6; held on April 26, 2009 refers to Match_Date = '2009-04-26'",
+  "SQL": "SELECT T1.Team_Name FROM Team AS T1 INNER JOIN Match AS T2 ON T1.team_id = T2.match_winner WHERE T2.Win_Margin = 6 AND T2.Match_Date = '2009-04-26'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3071,
+  "db_id": "cars",
+  "question": "Please list all the years in which the car model Chevrolet Impala was introduced in the market.",
+  "evidence": "year refers to model_year; Chevrolet Impala refers to car_name = 'chevrolet impala'",
+  "SQL": "SELECT DISTINCT T1.model_year FROM production AS T1 INNER JOIN data AS T2 ON T1.ID = T2.ID WHERE T2.car_name = 'chevrolet impala'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5127,
+  "db_id": "address",
+  "question": "What is the zip code of the district represented by Steven A King?",
+  "evidence": "",
+  "SQL": "SELECT T2.zip_code FROM congress AS T1 INNER JOIN zip_congress AS T2 ON T1.cognress_rep_id = T2.district WHERE T1.first_name = 'King' AND T1.last_name = 'Steven A'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3378,
+  "db_id": "video_games",
+  "question": "Provide the ID of 1C Company.",
+  "evidence": "ID refers to publisher.id; 1C Company refers to publisher_name = '1C Company'",
+  "SQL": "SELECT T.id FROM publisher AS T WHERE T.publisher_name = '1C Company'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8913,
+  "db_id": "cookbook",
+  "question": "List the ingredients which measure in slices.",
+  "evidence": "slices refers to unit = 'slice(s)'",
+  "SQL": "SELECT T1.name FROM Ingredient AS T1 INNER JOIN Quantity AS T2 ON T1.ingredient_id = T2.ingredient_id WHERE T2.unit = 'slice(s)'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3107,
+  "db_id": "cars",
+  "question": "What is the price of the car ID 15?",
+  "evidence": "",
+  "SQL": "SELECT T2.price FROM data AS T1 INNER JOIN price AS T2 ON T1.ID = T2.ID WHERE T1.ID = 15",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5389,
+  "db_id": "sales",
+  "question": "Calculate the total quantity of products with name starting with alphabet \"c\".",
+  "evidence": "name starting with alphabet \"c\" refers to Name LIKE 'C%';",
+  "SQL": "SELECT SUM(T2.Quantity) FROM Products AS T1 INNER JOIN Sales AS T2 ON T1.ProductID = T2.ProductID WHERE SUBSTR(T1.Name, 1, 1) = 'C'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7635,
+  "db_id": "hockey",
+  "question": "List all the deceased goalies and the teams he had played whose birth country was in Canada.",
+  "evidence": "goalies refers to pos = 'G'; deceased goalies refers to deathYear IS NOT NULL\n",
+  "SQL": "SELECT DISTINCT firstName, lastName, T3.name FROM Goalies AS T1 INNER JOIN Master AS T2 ON T2.playerID = T1.playerID INNER JOIN Teams AS T3 ON T1.lgID = T3.lgID WHERE T2.birthCountry = 'Canada' AND T2.deathYear IS NOT NULL AND T2.pos = 'G'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3745,
+  "db_id": "college_completion",
+  "question": "What is the website address of the institution with the highest number of White degree-seeking students at 2-year institutions in 2008?",
+  "evidence": "website address refers to site; White refers to race = 'W'; degree-seeking students at 2-year institutions refers to cohort = '2y all'; in 2008 refers to year = '2008';",
+  "SQL": "SELECT T1.site FROM institution_details AS T1 INNER JOIN institution_grads AS T2 ON T2.unitid = T1.unitid WHERE T2.race = 'W' AND T2.cohort = '2y all' AND T2.year = 2008 ORDER BY T2.grad_cohort DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1326,
+  "db_id": "law_episode",
+  "question": "Among the American casts, how many were uncredited on episode ID tt0629228?",
+  "evidence": "American refers to birth_country = 'USA'; cast refers to category = 'Cast'; uncredited refers to credited = ''",
+  "SQL": "SELECT COUNT(T1.person_id) FROM Credit AS T1 INNER JOIN Person AS T2 ON T2.person_id = T1.person_id WHERE T1.episode_id = 'tt0629228' AND T1.category = 'Cast' AND T1.credited = 'false' AND T2.birth_country = 'USA'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2384,
+  "db_id": "superstore",
+  "question": "From which city and state does the customer that bought the product with the highest sales?",
+  "evidence": "highest sales refers to max(Sales)",
+  "SQL": "SELECT T5.City, T5.State FROM west_superstore AS T1 INNER JOIN east_superstore AS T2 ON T1.`Customer ID` = T2.`Customer ID` INNER JOIN central_superstore AS T3 ON T3.`Customer ID` = T2.`Customer ID` INNER JOIN south_superstore AS T4 ON T4.`Customer ID` = T3.`Customer ID` INNER JOIN people AS T5 ON T5.`Customer ID` = T4.`Customer ID` ORDER BY T2.Sales DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 3454,
+  "db_id": "video_games",
+  "question": "How many games were sold on PS3 platform in Japan?",
+  "evidence": "how many games = MULTIPLY(SUM(num_sales), 100000); PS3 refers to platform_name = 'PS3'; Japan refers to region_name = 'Japan';",
+  "SQL": "SELECT SUM(T1.num_sales * 100000) FROM region_sales AS T1 INNER JOIN region AS T2 ON T1.region_id = T2.id INNER JOIN game_platform AS T3 ON T1.game_platform_id = T3.id INNER JOIN platform AS T4 ON T3.platform_id = T4.id WHERE T2.region_name = 'Japan' AND T4.platform_name = 'PS3'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1395,
+  "db_id": "synthea",
+  "question": "How many of the patients born in 1920s had pneumonia?",
+  "evidence": "patients born in 1920s refer to patient where birthdate like '192%'; pneumonia refers to DESCRIPTION = 'Pneumonia' from conditions;",
+  "SQL": "SELECT COUNT(DISTINCT T1.patient) FROM patients AS T1 INNER JOIN conditions AS T2 ON T1.patient = T2.PATIENT WHERE DESCRIPTION = 'Pneumonia' AND strftime('%Y', T1.birthdate) LIKE '192%'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1280,
+  "db_id": "law_episode",
+  "question": "What is the title of the episode with the highest number of keywords?",
+  "evidence": "the highest number of keywords refers to max(count(keyword))",
+  "SQL": "SELECT T1.title FROM Episode AS T1 INNER JOIN Keyword AS T2 ON T1.episode_id = T2.episode_id GROUP BY T1.episode_id ORDER BY COUNT(T2.keyword) DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1032,
+  "db_id": "computer_student",
+  "question": "How many courses were taught by more than 4 people?",
+  "evidence": "courses refers to taughtBy.course_id; more than 4 people refers to count(taughtBy.p_id) > 4",
+  "SQL": "SELECT COUNT(*) FROM ( SELECT COUNT(course_id) FROM taughtBy GROUP BY course_id HAVING COUNT(course_id) > 4 )",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1821,
+  "db_id": "soccer_2016",
+  "question": "How many matches were played on May 2008?",
+  "evidence": "in May 2008 refers to SUBSTR(Match_Date, 1, 4) = '2008' AND SUBSTR(Match_Date, 7, 1) = '5'",
+  "SQL": "SELECT SUM(CASE WHEN SUBSTR(Match_Date, 7, 1) = '5' THEN 1 ELSE 0 END) FROM `Match` WHERE SUBSTR(Match_Date, 1, 4) = '2008'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8431,
+  "db_id": "mondial_geo",
+  "question": "How much more space does Asia have than Europe?",
+  "evidence": "Asia and Europe are two continents.",
+  "SQL": "SELECT MAX(Area) - MIN(Area) FROM continent WHERE Name = 'Asia' OR Name = 'Europe'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8477,
+  "db_id": "mondial_geo",
+  "question": "Among the organizations where headquarters are in the 'USA', what is the percentage of the them are in 'Washington'?",
+  "evidence": "percentage can be computed by [count(City = 'Washington') / count(all cities)] * 100%",
+  "SQL": "SELECT CAST(SUM(CASE WHEN T2.City = 'Washington' THEN 1 ELSE 0 END) AS REAL) * 100 / COUNT(T2.City) FROM country AS T1 INNER JOIN organization AS T2 ON T1.Code = T2.Country WHERE T2.Country = 'USA'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5136,
+  "db_id": "address",
+  "question": "Calculate the ratio between the number of representatives in Alabama and the number of representatives in Illinois.",
+  "evidence": "\"Alabama\" and \"Illinois\" are both state; Ratio = Divide (Count(state = 'Alabama'), Count(state = 'Illinois'))",
+  "SQL": "SELECT CAST(COUNT(CASE WHEN state = 'Alabama' THEN cognress_rep_id ELSE NULL END) AS REAL) / COUNT(CASE WHEN state = 'Illinois' THEN cognress_rep_id ELSE NULL END) FROM congress",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 6090,
+  "db_id": "books",
+  "question": "Who ordered the book with the cheapest price?",
+  "evidence": "book with cheapest price refers to Min(price); who order means name of customer which refers to first_name, last_name",
+  "SQL": "SELECT T3.first_name, T3.last_name FROM order_line AS T1 INNER JOIN cust_order AS T2 ON T2.order_id = T1.order_id INNER JOIN customer AS T3 ON T3.customer_id = T2.customer_id ORDER BY T1.price ASC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 6463,
+  "db_id": "retail_world",
+  "question": "How many orders have Margaret Peacock placed?",
+  "evidence": "",
+  "SQL": "SELECT COUNT(T2.EmployeeID) FROM Employees AS T1 INNER JOIN Orders AS T2 ON T1.EmployeeID = T2.EmployeeID WHERE T1.FirstName = 'Margaret' AND T1.LastName = 'Peacock'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1318,
+  "db_id": "law_episode",
+  "question": "How many 6-star votes did episode 12 get? Please include the air date and rating.",
+  "evidence": "6-star vote refers to stars = 6",
+  "SQL": "SELECT T2.air_date, T2.rating FROM Vote AS T1 INNER JOIN Episode AS T2 ON T2.episode_id = T1.episode_id WHERE T1.stars = 6 AND T2.episode = 12",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 4309,
+  "db_id": "simpson_episodes",
+  "question": "State the number of votes for episode with rating of 7 and above.",
+  "evidence": "rating of 7 and above refers to rating > 7.0",
+  "SQL": "SELECT votes FROM Episode WHERE rating > 7;",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2924,
+  "db_id": "professional_basketball",
+  "question": "How many first round draft player in 1996 NBA draft became an All-Star?",
+  "evidence": "first round refers to round = 1; in 1996 refers to year = 1996; NBA refers to lgID = 'NBA'",
+  "SQL": "SELECT COUNT(T2.playerID) FROM draft AS T1 INNER JOIN player_allstar AS T2 ON T1.playerID = T2.playerID WHERE T1.draftYear = 1996 AND T1.draftRound = 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5894,
+  "db_id": "airline",
+  "question": "Provide the air carrier description of all flights arriving at Miami.",
+  "evidence": "arriving at Miami refers to DEST = 'MIA';",
+  "SQL": "SELECT T1.Description FROM `Air Carriers` AS T1 INNER JOIN Airlines AS T2 ON T1.Code = T2.OP_CARRIER_AIRLINE_ID WHERE T2.DEST = 'MIA'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5240,
+  "db_id": "beer_factory",
+  "question": "Among the users that permit the company to send regular emails to them, how many of them had made a transaction with a Visa card in July, 2014?",
+  "evidence": "users permit the company to send regular emails to them refers to subscribedtoemaillist = 'TRUE'; Visa card refers to creditcardtype = 'Visa'; in July, 2014 refers to SUBSTR(TransactionDate, 1, 4) = '2014' AND SUBSTR(TransactionDate, 6, 2) = '07';",
+  "SQL": "SELECT COUNT(T1.CustomerID) FROM customers AS T1 INNER JOIN `transaction` AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.SubscribedToEmailList = 'TRUE' AND T2.CreditCardType = 'Visa' AND STRFTIME('%Y-%m', T2.TransactionDate) = '2014-07'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8879,
+  "db_id": "cookbook",
+  "question": "How many times do seedless red grapes appear in the recipes?",
+  "evidence": "seedless red grapes is a name of an ingredient",
+  "SQL": "SELECT COUNT(*) FROM Ingredient AS T1 INNER JOIN Quantity AS T2 ON T1.ingredient_id = T2.ingredient_id WHERE T1.name = 'seedless red grapes'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1270,
+  "db_id": "law_episode",
+  "question": "Calculate the average number of cast members that appeared in the credit from the 185th to the 193rd episode.",
+  "evidence": "appeared in the credit refers to credited = 'TRUE'; from the 185th to the 193rd episode refers to number_in_series between 185 and 193; cast refers to category = 'Cast'; average number = divide(count(episode_id), 9)",
+  "SQL": "SELECT CAST(COUNT(T1.episode_id) AS REAL) / (193 - 185 + 1) FROM Credit AS T1 INNER JOIN Episode AS T2 ON T1.episode_id = T2.episode_id WHERE T1.category = 'Cast' AND T1.credited = 'true' AND T2.number_in_series BETWEEN 185 AND 193",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5063,
+  "db_id": "olympics",
+  "question": "Calculate the average age of the competitors who participated in the 1924 Winter.",
+  "evidence": "AVG(age) where games_name = '1924 Winter';",
+  "SQL": "SELECT AVG(T2.age) FROM games AS T1 INNER JOIN games_competitor AS T2 ON T1.id = T2.games_id WHERE T1.games_name = '1924 Winter'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2997,
+  "db_id": "shakespeare",
+  "question": "How many paragraphs are there in the chapter with the highest amount of scenes in act 1?",
+  "evidence": "How many paragraphs refers to ParagraphNum; highest amount of scenes refers to max(count(Scene))",
+  "SQL": "SELECT T1.ParagraphNum FROM paragraphs AS T1 INNER JOIN chapters AS T2 ON T1.chapter_id = T2.id WHERE T2.Act = 1 ORDER BY T2.Scene DESC LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5029,
+  "db_id": "olympics",
+  "question": "Please list all competitors' names who participated in 1936 Summer.",
+  "evidence": "competitors' names refer to full_name; in 1936 Summer refers to games_name = '1936 Summer';",
+  "SQL": "SELECT T3.full_name FROM games AS T1 INNER JOIN games_competitor AS T2 ON T1.id = T2.games_id INNER JOIN person AS T3 ON T2.person_id = T3.id WHERE T1.games_name = '1936 Summer'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5441,
+  "db_id": "sales",
+  "question": "List the customer's ID and last name of the customer that purchased a product with a quantity greater than 90% of the average quantity of all listed products.",
+  "evidence": "quantity greater than 90% of the average quantity = Quantity > MULTIPLY(AVG(Quantity), 0.9);",
+  "SQL": "SELECT T2.CustomerID, T2.LastName FROM Sales AS T1 INNER JOIN Customers AS T2 ON T1.CustomerID = T2.CustomerID WHERE T1.Quantity > ( SELECT AVG(Quantity) FROM Sales ) * 0.9",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 7512,
+  "db_id": "image_and_language",
+  "question": "What is the unique id number identifying the onion object class?",
+  "evidence": "unique id number identifying refers to OBJ_CLASS_ID; onion object class refers to OBJ_CLASS = 'onion'",
+  "SQL": "SELECT OBJ_CLASS_ID FROM OBJ_CLASSES WHERE OBJ_CLASS = 'onion'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8015,
+  "db_id": "university",
+  "question": "Give the location of the university ID 112.",
+  "evidence": "location refers to country_name",
+  "SQL": "SELECT T2.country_name FROM university AS T1 INNER JOIN country AS T2 ON T1.country_id = T2.id WHERE T1.id = 112",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8701,
+  "db_id": "chicago_crime",
+  "question": "How many crimes against society happened in the Wentworth district according to the FBI?",
+  "evidence": "\"Wentworth\" is the district_name; crime against society refers to crime_against = 'Society\"",
+  "SQL": "SELECT SUM(CASE WHEN T1.crime_against = 'Society' THEN 1 ELSE 0 END) FROM FBI_Code AS T1 INNER JOIN Crime AS T2 ON T2.fbi_code_no = T1.fbi_code_no INNER JOIN District AS T3 ON T3.district_no = T2.district_no WHERE T3.district_name = 'Wentworth'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1630,
+  "db_id": "car_retails",
+  "question": "How many sales representitives are based in the offices in the USA?",
+  "evidence": "Sales representative refers to jobTitle = 'Sales Rep'; country = 'USA';",
+  "SQL": "SELECT COUNT(t1.employeeNumber) FROM employees AS t1 INNER JOIN offices AS t2 ON t1.officeCode = t2.officeCode WHERE t2.country = 'USA' AND t1.jobTitle = 'Sales Rep'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 9332,
+  "db_id": "movie_3",
+  "question": "Which actor acted in ANONYMOUS HUMAN?",
+  "evidence": "actor refers to first_name, last_name; ANONYMOUS HUMAN refers to title = 'ANONYMOUS HUMAN'",
+  "SQL": "SELECT T1.first_name, T1.last_name FROM actor AS T1 INNER JOIN film_actor AS T2 ON T1.actor_id = T2.actor_id INNER JOIN film AS T3 ON T3.film_id = T2.film_id WHERE T3.title = 'ANONYMOUS HUMAN'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 1462,
+  "db_id": "synthea",
+  "question": "How many times was Elly Koss given a care plan between 1/11/2009 and 10/23/2010?",
+  "evidence": "between 1/11/2009 and 10/23/2010 refers to careplans.START between '2009-11-1' and '2010-10-23';",
+  "SQL": "SELECT COUNT(T2.PATIENT) FROM patients AS T1 INNER JOIN careplans AS T2 ON T1.patient = T2.PATIENT WHERE T1.first = 'Elly' AND T1.last = 'Koss' AND T2.START BETWEEN '2009-01-11' AND '2010-10-23'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2519,
+  "db_id": "app_store",
+  "question": "How many apps have rating of 5?",
+  "evidence": "FALSE;",
+  "SQL": "SELECT COUNT(App) FROM playstore WHERE Rating = 5",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5273,
+  "db_id": "beer_factory",
+  "question": "How many sweet bottled root beers that do not contain cane sugar were purchased in 2015 through the selling company located in Sac State American River Courtyard?",
+  "evidence": "sweet refers to Honey = 'TRUE'; bottled refers to ContainerType = 'Bottle'; do not contain cane sugar refers to CaneSugar = 'FALSE'; in 2015 refers to PurchaseDate < = '2015-12-31'; Sac State American River Courtyard refers to LocationName = 'Sac State American River Courtyard';",
+  "SQL": "SELECT COUNT(T1.BrandID) FROM rootbeer AS T1 INNER JOIN rootbeerbrand AS T2 ON T1.BrandID = T2.BrandID INNER JOIN location AS T3 ON T1.LocationID = T3.LocationID WHERE T3.LocationName = 'Sac State American River Courtyard' AND T1.PurchaseDate LIKE '2015%' AND T2.Honey = 'TRUE' AND T2.CaneSugar = 'FALSE' AND T1.ContainerType = 'Bottle'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8811,
+  "db_id": "food_inspection",
+  "question": "What is the name of the establishment with the lowest inspection score of all time?",
+  "evidence": "the lowest inspection score refers to MIN(score);",
+  "SQL": "SELECT T2.name FROM inspections AS T1 INNER JOIN businesses AS T2 ON T1.business_id = T2.business_id WHERE T1.score = ( SELECT MIN(score) FROM inspections )",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 2739,
+  "db_id": "european_football_1",
+  "question": "What is the most consecutive games tied by Ebbsfleet as an away team in the 2008 season?",
+  "evidence": "consecutive games mean happen one after the other without interruption and refer to Date; tied refers to FTR = 'D';",
+  "SQL": "SELECT COUNT(*) FROM matchs WHERE season = 2008 AND AwayTeam = 'Ebbsfleet' AND FTR = 'D'",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 5370,
+  "db_id": "sales",
+  "question": "What is the name of the product with the lowest quantity?",
+  "evidence": "lowest quantity refers to MIN(Quantity);",
+  "SQL": "SELECT T2.Name FROM Sales AS T1 INNER JOIN Products AS T2 ON T1.ProductID = T2.ProductID ORDER BY T1.Quantity LIMIT 1",
+  "difficulty": "unknown"
+ },
+ {
+  "question_id": 8832,
+  "db_id": "food_inspection",
+  "question": "Provide the names, risk categories and descriptions for the eateries with violation type ID of 103111.",
+  "evidence": "eateries refer to business_id;",
+  "SQL": "SELECT T2.name, T1.risk_category, T1.description FROM violations AS T1 INNER JOIN businesses AS T2 ON T1.business_id = T2.business_id WHERE T1.violation_type_id = '103111'",
+  "difficulty": "unknown"
+ }
+]

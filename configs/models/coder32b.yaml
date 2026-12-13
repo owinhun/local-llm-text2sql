@@ -1,0 +1,4 @@
+kind: openai
+tag: coder32b
+model: coder32b
+base_url: http://localhost:8471/v1

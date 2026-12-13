@@ -1,0 +1,5 @@
+# 1번 줄. 출발점: 테이블과 컬럼 이름만 넣는다 (타입, 키, 설명, 예시값 없음).
+# 같은 형식의 공개 수치(arXiv 2606.29733: Qwen2.5-Coder-7B 42.6%)와 2~3점 이내면 실험 장치가 정상이다.
+pipeline:
+  schema_style: names
+  use_evidence: true

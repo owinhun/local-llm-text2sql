@@ -1,0 +1,8 @@
+# 6번 줄. 최종 설정에서 BIRD의 힌트(evidence)를 뺀다. 힌트를 써 주는 사람이 없는 실제 사용 조건에 가깝다.
+pipeline:
+  schema_style: ddl
+  with_desc: true
+  with_samples: true
+  value_retrieval: true
+  repair_rounds: 2
+  use_evidence: false

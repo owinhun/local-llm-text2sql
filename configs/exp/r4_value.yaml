@@ -1,0 +1,7 @@
+# 4번 줄. value grounding: 질문 속 표현과 일치하는 DB의 실제 값을 찾아서 컬럼 옆에 붙인다.
+pipeline:
+  schema_style: ddl
+  with_desc: true
+  with_samples: true
+  value_retrieval: true
+  use_evidence: true

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "t2s"
+version = "0.1.0"
+description = "Text-to-SQL ablation study on BIRD with local open-source LLMs"
+requires-python = ">=3.10"
+dependencies = [
+    "openai",
+    "sqlglot",
+    "rank_bm25",
+    "rapidfuzz",
+    "pyyaml",
+    "tqdm",
+    "numpy",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

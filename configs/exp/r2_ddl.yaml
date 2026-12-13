@@ -1,0 +1,6 @@
+# 2번 줄. CREATE TABLE 형태로 타입과 PK, FK를 추가한다.
+pipeline:
+  schema_style: ddl
+  with_desc: false
+  with_samples: false
+  use_evidence: true

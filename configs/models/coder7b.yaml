@@ -1,0 +1,4 @@
+kind: openai
+tag: coder7b
+model: coder7b            # vLLM --served-model-name
+base_url: http://localhost:8471/v1

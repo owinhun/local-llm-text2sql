@@ -1,0 +1,6 @@
+# 3번 줄. 컬럼 설명과 예시값 3개를 추가한다.
+pipeline:
+  schema_style: ddl
+  with_desc: true
+  with_samples: true
+  use_evidence: true

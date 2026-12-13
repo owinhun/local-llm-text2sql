@@ -1,0 +1,12 @@
+# 선택 줄: 최종 설정(5번 줄) + few-shot 예시 검색.
+# src/t2s/modules/fewshot.py 의 select_examples() 를 직접 만든 뒤에 이 파일을 configs/exp/ 로 옮겨서 쓴다.
+# (configs/exp/ 에 있는 설정은 smoke_test.sh 가 모두 돌리므로, 만들기 전에는 여기에 둔다.)
+#   python scripts/run.py --model coder7b --config configs/exp/opt_fewshot.yaml --split dev
+pipeline:
+  schema_style: ddl
+  with_desc: true
+  with_samples: true
+  value_retrieval: true
+  repair_rounds: 2
+  use_evidence: true
+  fewshot_k: 3

@@ -1,0 +1,10 @@
+# 선택. 최종 설정 + LLM이 필요한 테이블과 컬럼만 고르게 한다.
+# 공개 결과에서는 효과가 없었고 BIRD 스키마도 짧아서(평균 약 3,500토큰) 기본 결과표에는 넣지 않는다.
+pipeline:
+  schema_style: ddl
+  schema_linking: llm
+  with_desc: true
+  with_samples: true
+  value_retrieval: true
+  repair_rounds: 2
+  use_evidence: true

@@ -1,0 +1,8 @@
+kind: openai
+tag: qwen3_8b
+model: qwen3_8b
+base_url: http://localhost:8471/v1
+# 다른 모델과 공정하게 비교하기 위해 thinking 모드는 끈다 (켜는 실험은 별도 설정으로)
+extra_body:
+  chat_template_kwargs:
+    enable_thinking: false

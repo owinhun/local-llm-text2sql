@@ -1,0 +1,21 @@
+# 데이터 위치. 상대 경로는 프로젝트 폴더 기준이다. 다른 곳에 두려면 같은 형식으로
+# configs/paths.local.yaml 을 만든다 (git에 올리지 않음).
+#
+# BIRD 데이터: https://bird-bench.github.io/ 에서 dev와 train을 받아 아래 위치에 푼다.
+#   data/bird/dev/dev.json, data/bird/dev/dev_databases/
+#   data/bird/train/train.json, data/bird/train/train_databases/
+
+splits:
+  dev:
+    questions: data/bird/dev/dev.json
+    db_root: data/bird/dev/dev_databases
+  train:
+    questions: data/bird/train/train.json
+    db_root: data/bird/train/train_databases
+  # 동작 확인용: train에서 고정 추출한 200문항 (scripts/make_devset.py).
+  # 프롬프트나 코드를 고칠 때는 dev 대신 이 셋으로 확인한다. dev와 DB가 겹치지 않는다.
+  traindev:
+    questions: data/traindev_200.json
+    db_root: data/bird/train/train_databases
+
+value_index_dir: data/value_index    # scripts/build_value_index.py 가 만든다
