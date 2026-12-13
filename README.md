@@ -19,7 +19,7 @@ Execution accuracy (EX) on BIRD dev, Qwen2.5-Coder-7B-Instruct, greedy decoding.
 | 6 | Final setting without BIRD hints (evidence) | **49.4** (46.9 ~ 52.0) | -8.9 (-10.9 ~ -7.0) vs. row 5 | 4,915 | 1.28 |
 
 - **Every stage helped**, and every paired 95% CI is above zero. The largest gain came from giving the model a proper schema (types and keys, +6.3).
-- **Execution-guided repair** fixed 43 questions that row 4 got wrong and broke 7 that row 4 got right.
+- **Execution-guided repair** was triggered on 229 questions (the first SQL failed or returned nothing) and ended correct on 39. Compared with row 4 it fixed 37 questions and broke none; the other differences between rows 4 and 5 (+6 / -7) are on questions that never entered repair, i.e. run-to-run variation.
 - **Rows 5 and 6 differ in conditions, not just numbers.** BIRD provides a hand-written hint for each question. Real users don't, so the no-hint score (49.4) is the more realistic one.
 - **Sanity check against a published number:** row 1 (45.0) is within a few points of the 42.6 reported for the same model under a similar setting ([arXiv:2606.29733](https://arxiv.org/abs/2606.29733), Table 2). The prompts are not identical, so this confirms the setup is sane rather than reproducing the paper.
 - **Run-to-run variation:** running row 1 twice gave 45.0 and 45.0.
@@ -70,6 +70,29 @@ The evaluator now counts corrupted responses automatically (`looks_corrupted` in
 - **Hints matter a lot.** The headline 58.3 uses BIRD's per-question hints; without them it is 49.4.
 - **The schema is long.** With descriptions and sample values, prompts are about 3,800 tokens per question; no schema pruning is used (a schema-linking option exists in `configs/exp/opt_schema_link.yaml` but is not part of the table).
 - **BIRD's labels are not perfect.** Some "wrong" answers are arguably correct, which is not adjusted for.
+
+## Failure analysis
+
+50 questions sampled at random from the 640 that the final setting (row 5) got wrong, read one by one and grouped by the main cause:
+
+| Type | Count | What happens |
+|---|---|---|
+| Schema linking | 19 | Uses a column that lives in another table (`A11` is in `district`, not `client`), a similar column from the wrong table, a column or table that does not exist (`Views` instead of `ViewCount`, a `postTags` table), or a wrong join path |
+| Question interpretation and logic | 12 | Misreads the question or the hint (double negation, ignoring "MIN(fastestLapTime)"), puts a filter in the wrong place, integer division, wrong aggregation |
+| Output shape and duplicates | 7 | Right idea, but returns an extra column, `COUNT(*)` instead of counting distinct people, or `DISTINCT` where the answer keeps duplicates |
+| Value format | 2 | The value in the DB is written differently (`'Blue'` vs `'blue'` in the hint, a date stored in another format) |
+| Questionable gold answer | 10 | The reference SQL looks wrong or does not match the question: missing parentheses around `OR`, integer division in the reference, a year that differs from the question, counting rows instead of patients |
+
+**Repair rarely fixes schema mistakes.** Repair was triggered on 229 questions. For an error like "no such column" the model knows the column is wrong but not where the right one is: only 25 of 140 such cases ended correct, and in 108 of the 229 repairs the model returned exactly the same SQL every round. Empty results were never fixed (0 of 53). Feedback that says which table actually has the column, or a schema-linking step before generation, are the natural next steps; they were not run, to keep BIRD dev for final measurement only.
+
+**About one in five sampled failures is a label problem**, which matches known issues with BIRD annotations. The headline EX therefore somewhat understates the pipeline, but it was not adjusted.
+
+## Lessons learned
+- **Read the raw outputs, not only the score.** The first results table looked plausible, yet two of its conclusions were wrong (column descriptions "hurt", repair "+7.9"). The cause, a serving problem, was only visible in the raw responses. The evaluator now counts corrupted and malformed responses on every run, so this kind of problem shows up as a number instead of a hunch.
+- **Greedy decoding is not the same as deterministic.** Under batched serving, identical requests can produce different outputs. Running one row twice gives a noise floor before reading differences of one or two points; the per-question changes between rows 4 and 5 that did not involve repair (+6 / -7) are exactly that noise.
+- **For a 7B model, the schema is the bottleneck.** The largest gain came from showing types and keys, and the most common remaining failure is still schema linking. Feeding back the error message is not enough when the model does not know where the right column is.
+- **Measure what a stage actually touches.** A row-to-row comparison credited repair with fixing 43 questions and breaking 7. Splitting by whether repair actually ran showed 37 fixed and none broken; the rest was run-to-run variation.
+- **Keep the evaluation set for the end.** All development used a separate set drawn from BIRD train, so the dev numbers were measured once, without tuning on them.
 
 
 ## Reproduce
