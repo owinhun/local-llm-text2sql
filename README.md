@@ -7,6 +7,8 @@ Each pipeline stage can be switched on or off by config, and the effect of every
 
 ## Results
 
+![Execution accuracy for each pipeline setting](figures/ablation.png)
+
 Execution accuracy (EX) on BIRD dev, Qwen2.5-Coder-7B-Instruct, greedy decoding. Each row adds one stage to the row above.
 
 | # | Setting | EX (95% CI) | vs. previous row | Tokens / question | LLM calls |
@@ -25,17 +27,19 @@ Execution accuracy (EX) on BIRD dev, Qwen2.5-Coder-7B-Instruct, greedy decoding.
 - **Run-to-run variation:** running row 1 twice gave 45.0 and 45.0.
 - **Latency** (one question at a time): row 1 0.7 s, row 5 1.9 s on average (median 1.0 s).
 
-CIs are bootstrap over questions; "vs. previous row" is a paired comparison on the same questions. Run logs and per-question results are in `results/coder7b/dev/`.
+CIs are bootstrap over questions; "vs. previous row" is a paired comparison on the same questi## Pipeline
 
-## Pipeline
-
-```text
-question (+ hint)
-  → schema text: names only / CREATE TABLE / + column descriptions and sample values
-  → value grounding: find DB values that match phrases in the question and show them next to their columns
-  → LLM generates SQL
-  → run read-only; on an error or empty result, show it to the model and regenerate (up to 2 times)
-  → the attempt with the best execution outcome becomes the final SQL
+```mermaid
+flowchart LR
+  Q["Question<br/>(+ BIRD hint)"] --> S["Schema text<br/>names / CREATE TABLE /<br/>+ descriptions and samples"]
+  Q --> V["Value grounding<br/>DB values that match<br/>phrases in the question"]
+  S --> G["LLM generates SQL<br/>Qwen2.5-Coder-7B on vLLM"]
+  V --> G
+  G --> E["Run read-only"]
+  E -- "error or empty result<br/>(up to 2 retries)" --> G
+  E --> F["Final SQL<br/>best execution outcome"]
+```
+ the attempt with the best execution outcome becomes the final SQL
 ```
 
 | Stage | Where | Notes |
